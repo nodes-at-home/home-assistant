@@ -232,14 +232,15 @@ views:
               - type: tile
                 entity: sensor.boiler_outside_temperature
                 name: Außen
-                icon: mdi:thermometer
+                # icon: mdi:thermometer
               - type: tile
                 entity: sensor.dht22_terrace_temperature
-                icon: mdi:thermometer
+                name: Terrasse
+                # icon: mdi:thermometer
               - type: tile
-                #entity: sensor.tileboard_temperature_template
                 entity: sensor.relay_garage_temperature
-                icon: mdi:thermometer
+                name: Garage
+                # icon: mdi:thermometer
           - type: horizontal-stack
             cards:
               - type: tile
@@ -248,10 +249,12 @@ views:
                 icon: mdi:thermometer
               - type: tile
                 entity: sensor.dht11_utilityroom_temperature
+                name: Kammer
                 icon: mdi:thermometer
               - type: tile
                 entity: sensor.ds18b20_pool_temperature
-                icon: mdi:thermometer
+                name: Pool
+                # icon: mdi:thermometer
           - type: horizontal-stack
             cards:
               - type: tile
@@ -260,8 +263,10 @@ views:
                 icon: mdi:hvac
               - type: tile
                 entity: sensor.lux_dining_ambientlight
+                name: Lichtstärke
               - type: tile
                 entity: sensor.dht22_lounge_pressure
+                name: Luftdruck
                 icon: mdi:gauge
               # - type: markdown
               #   content: " "
@@ -424,12 +429,14 @@ views:
             cards:
               - type: entity-button
                 entity: light.automatic_indoor_lights
+                name: Außenlichter
                 tap_action:
                     action: toggle
                 hold_action:
                     action: more-info
               - type: entity-button
                 entity: light.automatic_outdoor_lights
+                name: Außenlichter
                 tap_action:
                     action: toggle
                 hold_action:
@@ -438,12 +445,16 @@ views:
             cards:
               - type: light
                 entity: light.led_kitchen_led
+                name: Arbeitsplatte
               - type: light
                 entity: light.led_kitchen2_led
+                name: Küchenregal
               - type: light
                 entity: light.led_corridor_led
+                name: Korridor
               - type: light
                 entity: light.ws2812_office
+                name: Büro
           - type: horizontal-stack
             cards:
               - type: light
@@ -519,26 +530,32 @@ views:
                     action: more-info
               - type: entity-button
                 entity: switch.relay_garden_valve3
+                name: Rosengarten
                 icon: mdi:watering-can
               - type: entity-button
                 entity: switch.relay_garden_valve2
+                name: Hochbeete
                 icon: mdi:watering-can
               - type: entity-button
                 entity: switch.relay_garden_valve1
+                name: Hecke
                 icon: mdi:watering-can
           - type: horizontal-stack
             cards:
               - type: entity-button
                 entity: switch.relay_garden2_valve1
+                name: Gemüsebeet
                 icon: mdi:watering-can
               # - type: entity-button
               #   entity: switch.relay_garden2_valve2
               #   icon: mdi:watering-can
               - type: entity-button
                 entity: switch.relay_garden2_valve3
+                name: Rasen
                 icon: mdi:watering-can
               - type: entity-button
                 entity: switch.relay_hydrotower_pump
+                name: Hydrotower
                 icon: mdi:pump
               - type: entity-button
                 entity: switch.poolpumpe
@@ -731,11 +748,18 @@ views:
             title: Küche
             columns: 3
             entities:
-              - light.shelly_kitchen_shortstrip
-              - light.shelly_kitchen_longstrip
+              - entity: light.shelly_kitchen_shortstrip
+                name: Kurze Ledleiste
+                icon: mdi:led-strip
+              - entity: light.shelly_kitchen_longstrip
+                name: Lange Ledleiste
+                icon: mdi:led-strip
               - entity: light.led_kitchen_led
-                name: Arbeitslicht
-              - light.led_kitchen2_led
+                name: Arbeitsplatte
+                icon: mdi:led-strip
+              - entity: light.led_kitchen2_led
+                name: Küchenregal
+                icon: mdi:led-strip
               - entity: sensor.bosch_smv88tx16d_68a40e0c161c_bsh_common_status_operationstate
                 name: Geschirrspüler
               - entity: binary_sensor.bosch_smv88tx16d_68a40e0c161c_bsh_common_status_doorstate
@@ -756,8 +780,12 @@ views:
                 name: Backofen
               - entity: binary_sensor.neff_306030427030003650_001_bsh_common_status_doorstate
                 name: Backofen
-              - switch.shelly_kitchen_coffeemaker
-              - switch.shelly_kitchen_icemaker
+              - entity: switch.shelly_kitchen_coffeemaker
+                name: Kaffeemaschine
+                icon: mdi:coffee-maker
+              - entity: switch.shelly_kitchen_icemaker
+                name: Eismaschine
+                icon: mdi:delete-variant
               - entity: binary_sensor.terassentur_kuche
                 name: Terassentür
               - entity: climate.room_climate_kuche
@@ -789,10 +817,14 @@ views:
                 name: Wandlicht links
               - entity: light.shelly_esszimmer2_switch_1
                 name: Wandlicht rechts
-              - light.shelly_esszimmerschrank1
-              - light.shelly_esszimmerschrank2
-              - light.ws2812_xmasstar
-              - light.shelly_dining_xmastree
+              - entity: light.shelly_esszimmerschrank1
+                name: Schrank links
+              - entity: light.shelly_esszimmerschrank2
+                name: Schrank rechts
+              - entity: light.ws2812_xmasstar
+                name: Stern
+              - entity: light.shelly_dining_xmastree
+                name: Weihnachtsbaum
               # Xmas
               # - light.xmastreedining_leds
               - entity: binary_sensor.terassentur_esszimmer
@@ -826,9 +858,15 @@ views:
               - entity: light.shelly_wohnzimmer_switch_1
                 name: Deckenlampe Tisch
                 icon: mdi:ceiling-light
-              - light.shelly_lounge_whiteball
-              - light.shelly_lounge_blackbowl
-              - light.shelly_lounge_readinglamp
+              - entity: light.shelly_lounge_whiteball
+                name: Stehlampe
+                icon: mdi:floor-lamp
+              - entity: light.shelly_lounge_blackbowl
+                name: Bodenlampe
+                icon: mdi:sphere
+              - entity: light.shelly_lounge_readinglamp
+                name: Leselampe
+                icon: mdi:desk-lamp
               - entity: switch.schreibtisch_wohnzimmer
                 name: Schreibtisch
                 icon: mdi:chair-rolling
@@ -904,8 +942,14 @@ views:
                 name: Deckenlampe
                 icon: mdi:ceiling-light
               - entity: light.shelly_corridor_studypillar
-              - light.led_corridor_led
-              - light.pitouch_corridor_screen
+                name: Lampe
+                icon: mdi:lamp
+              - entity: light.led_corridor_led
+                name: Schranklicht
+                icon: mdi:led-strip
+              - entity: light.pitouch_corridor_screen
+                name: Bildschirm
+                icon: mdi:monitor
             card_mod:
               style: |
                 .card-header {
@@ -960,9 +1004,15 @@ views:
                 name: NAS
                 icon: mdi:nas
               # - switch.shelly-nas
-              - switch.shelly_utilityroom_circulatingpump
-              - switch.shelly_utilityroom_boiler
-              - switch.shelly_utilityroom_biocat
+              - entity: switch.shelly_utilityroom_circulatingpump
+                name: Zirkulationspumpe
+                icon: mdi:pump
+              - entity: switch.shelly_utilityroom_boiler
+                name: Gastherme
+                icon: mdi:water-boiler
+              - entity: switch.shelly_utilityroom_biocat
+                name: Entkalker
+                icon: mdi:water-sync
               - entity: sensor.boiler_dhw_current_extern_temperature
                 name: Warmwasser
               - entity: switch.boiler_dhw_one_time_charging
@@ -1009,7 +1059,9 @@ views:
               - entity: light.shelly_galerie
                 name: Deckenlampe
                 icon: mdi:ceiling-light
-              - light.shelly_gallery_ledchain
+              - entity: light.shelly_gallery_ledchain
+                name: Lichterkette
+                icon: mdi:string-lights
               - entity: light.shelly_treppe
                 name: Treppe
               - entity: binary_sensor.dachfenster_galerie
@@ -1040,7 +1092,9 @@ views:
               - entity: light.shelly_schlafzimmer
                 name: Deckenlampe
                 icon: mdi:ceiling-light
-              - light.shelly_bedroom_closet
+              - entity: light.shelly_bedroom_closet
+                name: Schrankbeleuchtung
+                icon: mdi:wall-sconce-flat
               - type: thermostat
                 entity: climate.bedroom
                 name: Klimaanlage
@@ -1117,8 +1171,12 @@ views:
               - entity: light.shelly_arbeitszimmer
                 name: Deckenlampe
                 icon: mdi:ceiling-light
-              - light.shelly_office_lamp
-              - light.ws2812_office
+              - entity: light.shelly_office_lamp
+                name: Stehlampe
+                icon: mdi:lamp
+              - entity: light.ws2812_office
+                name: Tischlampe
+                icon: mdi:lava-lamp
               - entity: switch.schreibtisch_arbeitszimmer
                 name: Schreibtisch
                 icon: mdi:chair-rolling
@@ -1304,242 +1362,297 @@ views:
           - type: glance
             columns: 3
             entities:
-              - light.shelly_terasse
-              - light.shelly_hinterhof
-              - light.shelly_garagentor
-              - light.shelly_gartentor
-              -  light.shelly_lounge_schwibbogen1
-              - light.shelly_lounge_schwibbogen2
-              - light.shelly_entrance_star
-              - light.shelly_entrance_drops
-              - light.shelly_entrance_lightbirch
+              - entity: light.shelly_terasse
+                name: Terasse
+                icon: mdi:wall-sconce-flat-variant
+              - entity: light.shelly_hinterhof
+                name: Hinterhof
+              - entity: light.shelly_garagentor
+                name: Garagentor
+              - entity: light.shelly_gartentor
+                name: Gartentor
+              - entity: light.shelly_lounge_schwibbogen1
+                name: Schwibbogen links
+              - entity: light.shelly_lounge_schwibbogen2
+                name: Schwibbogen rechts
+              - entity: light.shelly_entrance_star
+                name: Stern
+                icon: mdi:star
+              - entity: light.shelly_entrance_drops
+                name: Tropfen
+                icon: mdi:string-lights
+              - entity: light.shelly_entrance_lightbirch
+                name: Lichterbirke
+                icon: mdi:tree
 
-      - type: vertical-stack
-        title: Garten
-        cards:
-          - type: glance
-            title: Bewässerung
-            card_mod:
-                style: "ha-card .card-header { font-size: 18px; line-height: 18px; }"
-            columns: 3
-            entities:
-                - switch.relay_garden_valve1
-                - switch.relay_garden_valve2
-                - switch.relay_garden_valve3
-                - switch.relay_garden2_valve1
-                - switch.relay_garden2_valve2
-                - switch.relay_garden2_valve3
-                - entity: switch.wasserpumpe
-                  icon: mdi:water-pump
-          - type: glance
-            title: Hydrotower
-            card_mod:
-                style: "ha-card .card-header { font-size: 18px; line-height: 18px; }"
-            columns: 3
-            entities:
-                - sensor.relay_hydrotower_temperature
-                - switch.relay_hydrotower_pump
-          - type: glance
-            title: Beete
-            card_mod:
-                style: "ha-card .card-header { font-size: 18px; line-height: 18px; }"
-            columns: 3
-            entities:
-                - sensor.gemusebeet_vorne_soil_humidity
-                - sensor.gemusebeet_vorne_soil_temperature
-                - sensor.gemusebeet_hinten_soil_humidity
-                - sensor.gemusebeet_hinten_soil_temperature
-                - sensor.hochbeet_vorne_soil_humidity
-                - sensor.hochbeet_vorne_soil_temperature
-                - sensor.hochbeet_hinten_soil_humidity
-                - sensor.hochbeet_hinten_soil_temperature
-          - type: conditional
-            conditions:
-              - entity: lawn_mower.sileno
-                state_not: unavailable
-            card:
-                type: vertical-stack
-                cards:
-                  - type: picture-elements
-                    title: Rasenmäher
+      - type: conditional
+        conditions:
+          - condition: state
+            entity: switch.wasserpumpe
+            state_not:
+              - unknown
+              - unavailable
+        card:
+            type: vertical-stack
+            title: Garten
+            cards:
+              - type: glance
+                title: Bewässerung
+                card_mod:
+                    style: "ha-card .card-header { font-size: 18px; line-height: 18px; }"
+                columns: 3
+                entities:
+                  - entity: switch.relay_garden_valve1
+                    name: Hecke
+                    icon: mdi:watering-can
+                  - entity: switch.relay_garden_valve2
+                    name: Hochbeete
+                    icon: mdi:watering-can
+                  - entity: switch.relay_garden_valve3
+                    name: Rosengarten
+                    icon: mdi:watering-can
+                  - entity: switch.relay_garden2_valve1
+                    name: Gemüsebeet
+                    icon: mdi:watering-can
+                  - entity: switch.relay_garden2_valve2
+                    name: nicht belegt
+                    icon: mdi:watering-can
+                  - entity: switch.relay_garden2_valve3
+                    name: Rasen
+                    icon: mdi:watering-can
+                  - entity: switch.wasserpumpe
+                    icon: mdi:water-pump
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: switch.wasserpumpe
+                    state_not:
+                      - unknown
+                      - unavailable
+                card:
+                    type: glance
+                    title: Hydrotower
                     card_mod:
                         style: "ha-card .card-header { font-size: 18px; line-height: 18px; }"
-                    image: '/local/images/mower.jpg'
-                    elements:
-                      # central
-                      - type: state-label
-                        entity: lawn_mower.sileno
-                        tap_action:
-                          action: more-info
-                        style:
-                         top: 14%
-                         right: 38%
-                         color: rgb(255, 255, 255)
-                         transform: translate(0%,-50%)
-                         font-family: Trebuchet MS
-                         font-size: 150%
-                         font-weight: bold
-                         border-color: rgb(34, 154, 210)
-                         border-radius: 6px
-                         background-color: '#cccccc'
-                      - type: state-label
-                        entity: lawn_mower.sileno
-                        attribute: operating_hours
-                        prefix: "Zeit: "
-                        suffix: " h"
-                        style:
-                          top: 79%
-                          left: 45%
-                          color: '#84a6ba'
-                          transform: translate(0%,-50%)
-                          pointer-events: none
-                          font-family: Trebuchet MS
-                          font-size: 80%
-                          font-weight: bold
-                      # left
-                      - type: state-label
-                        entity: sensor.mower_operation
-                        style:
-                         top: 10%
-                         left: 1%
-                         color: rgb(255, 255, 255)
-                         transform: translate(0%,-50%)
-                         pointer-events: none
-                         font-family: Trebuchet MS
-                         font-size: 90%
-                         font-weight: bold
-                         border-color: rgb(34, 154, 210)
-                         background-color: '#3090C7'
-                         border-radius: 6px
-                      - type: state-label
-                        entity: lawn_mower.sileno
-                        attribute: activity
-                        prefix: "Aktivität: "
-                        style:
-                          top: 40%
-                          left: 1%
-                          color: '#ffffff'
-                          transform: translate(0%,-50%)
-                          pointer-events: none
-                          font-family: Trebuchet MS
-                          font-size: 80%
-                          font-weight: bold
-                          border-left-style: solid
-                          border-color: '#3090C7'
-                      - type: state-label
-                        entity: sensor.sileno_battery_level
-                        prefix: "Batterie: "
-                        style:
-                          top: 50%
-                          left: 1%
-                          color: '#ffffff'
-                          transform: translate(0%,-50%)
-                          pointer-events: none
-                          font-family: Trebuchet MS
-                          font-size: 80%
-                          font-weight: bold
-                          border-left-style: solid
-                          border-color: rgb(34, 154, 210)
-                      - type: state-label
-                        entity: lawn_mower.sileno
-                        attribute: state
-                        prefix: "Status: "
-                        style:
-                          top: 60%
-                          left: 1%
-                          color: '#ffffff'
-                          transform: translate(0%,-50%)
-                          pointer-events: none
-                          font-family: Trebuchet MS
-                          font-size: 80%
-                          font-weight: bold
-                          border-left-style: solid
-                          border-color: rgb(34, 154, 210)
-                      - type: state-label
-                        # entity: lawn_mower.sileno
-                        # attribute: last_error_code
-                        entity: sensor.sileno
-                        prefix: "Meldung: "
-                        style:
-                          top: 70%
-                          left: 1%
-                          color: '#ffffff'
-                          transform: translate(0%,-50%)
-                          pointer-events: none
-                          font-family: Trebuchet MS
-                          font-size: 80%
-                          font-weight: bold
-                          border-left-style: solid
-                          border-color: rgb(34, 154, 210)
-                      # bottom
-                      - type: icon
-                        icon: mdi:play
-                        tap_action:
-                          action: call-service
-                          service: lawn_mower.start_mowing
-                          service_data:
-                              entity_id: lawn_mower.sileno
-                        style:
-                         top: 90%
-                         left: 35%
-                         color: '#3090C7'
-                      - type: icon
-                        icon: mdi:stop
-                        tap_action:
-                          action: call-service
-                          service: lawn_mower.pause
-                          service_data:
-                              entity_id: lawn_mower.sileno
-                        style:
-                         top: 90%
-                         left: 50%
-                         color: '#3090C7'
-                      - type: icon
-                        icon: mdi:home
-                        tap_action:
-                          action: call-service
-                          service: lawn_mower.dock
-                          service_data:
-                              entity_id: lawn_mower.sileno
-                        style:
-                         top: 90%
-                         left: 65%
-                         color: '#3090C7'
-                      # right
-                      - type: state-label
-                        entity: lawn_mower.sileno
-                        attribute: rf_link_state
-                        #prefix: "Netzwerk: "
-                        style:
-                         top: 10%
-                         right: 1%
-                         color: rgb(255, 255, 255)
-                         transform: translate(0%,-50%)
-                         pointer-events: none
-                         font-family: Trebuchet MS
-                         font-size: 90%
-                         font-weight: bold
-                         border-color: rgb(34, 154, 210)
-                         background-color: '#3090C7'
-                         border-radius: 6px
-                      - type: state-label
-                        entity: lawn_mower.sileno
-                        attribute: rf_link_level
-                        prefix: "Level: "
-                        style:
-                          top: 40%
-                          right: 1%
-                          color: '#ffffff'
-                          transform: translate(0%,-50%)
-                          pointer-events: none
-                          font-family: Trebuchet MS
-                          font-size: 76%
-                          font-weight: bold
-                          border-right-style: solid
-                          border-color: rgb(34, 154, 210)
-                  - type: entities
+                    columns: 3
                     entities:
-                    - entity: sensor.sileno_battery_level
+                        - entity: sensor.relay_hydrotower_temperature
+                          name: Temperatur
+                          icon: mdi:thermometer
+                        - entity: switch.relay_hydrotower_pump
+                          name: Pumpe
+                          icon: mdi:pump
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: switch.wasserpumpe
+                    state_not:
+                      - unknown
+                      - unavailable
+                card:
+                    type: glance
+                    title: Beete
+                    card_mod:
+                        style: "ha-card .card-header { font-size: 18px; line-height: 18px; }"
+                    columns: 3
+                    entities:
+                      - sensor.gemusebeet_vorne_soil_humidity
+                      - sensor.gemusebeet_vorne_soil_temperature
+                      - sensor.gemusebeet_hinten_soil_humidity
+                      - sensor.gemusebeet_hinten_soil_temperature
+                      - sensor.hochbeet_vorne_soil_humidity
+                      - sensor.hochbeet_vorne_soil_temperature
+                      - sensor.hochbeet_hinten_soil_humidity
+                      - sensor.hochbeet_hinten_soil_temperature
+              - type: conditional
+                conditions:
+                  - entity: lawn_mower.sileno
+                    state_not:
+                      - unknown
+                      - unavailable
+                card:
+                    type: vertical-stack
+                    cards:
+                      - type: picture-elements
+                        title: Rasenmäher
+                        card_mod:
+                            style: "ha-card .card-header { font-size: 18px; line-height: 18px; }"
+                        image: '/local/images/mower.jpg'
+                        elements:
+                          # central
+                          - type: state-label
+                            entity: lawn_mower.sileno
+                            tap_action:
+                              action: more-info
+                            style:
+                            top: 14%
+                            right: 38%
+                            color: rgb(255, 255, 255)
+                            transform: translate(0%,-50%)
+                            font-family: Trebuchet MS
+                            font-size: 150%
+                            font-weight: bold
+                            border-color: rgb(34, 154, 210)
+                            border-radius: 6px
+                            background-color: '#cccccc'
+                          - type: state-label
+                            entity: lawn_mower.sileno
+                            attribute: operating_hours
+                            prefix: "Zeit: "
+                            suffix: " h"
+                            style:
+                              top: 79%
+                              left: 45%
+                              color: '#84a6ba'
+                              transform: translate(0%,-50%)
+                              pointer-events: none
+                              font-family: Trebuchet MS
+                              font-size: 80%
+                              font-weight: bold
+                          # left
+                          - type: state-label
+                            entity: sensor.mower_operation
+                            style:
+                            top: 10%
+                            left: 1%
+                            color: rgb(255, 255, 255)
+                            transform: translate(0%,-50%)
+                            pointer-events: none
+                            font-family: Trebuchet MS
+                            font-size: 90%
+                            font-weight: bold
+                            border-color: rgb(34, 154, 210)
+                            background-color: '#3090C7'
+                            border-radius: 6px
+                          - type: state-label
+                            entity: lawn_mower.sileno
+                            attribute: activity
+                            prefix: "Aktivität: "
+                            style:
+                              top: 40%
+                              left: 1%
+                              color: '#ffffff'
+                              transform: translate(0%,-50%)
+                              pointer-events: none
+                              font-family: Trebuchet MS
+                              font-size: 80%
+                              font-weight: bold
+                              border-left-style: solid
+                              border-color: '#3090C7'
+                          - type: state-label
+                            entity: sensor.sileno_battery_level
+                            prefix: "Batterie: "
+                            style:
+                              top: 50%
+                              left: 1%
+                              color: '#ffffff'
+                              transform: translate(0%,-50%)
+                              pointer-events: none
+                              font-family: Trebuchet MS
+                              font-size: 80%
+                              font-weight: bold
+                              border-left-style: solid
+                              border-color: rgb(34, 154, 210)
+                          - type: state-label
+                            entity: lawn_mower.sileno
+                            attribute: state
+                            prefix: "Status: "
+                            style:
+                              top: 60%
+                              left: 1%
+                              color: '#ffffff'
+                              transform: translate(0%,-50%)
+                              pointer-events: none
+                              font-family: Trebuchet MS
+                              font-size: 80%
+                              font-weight: bold
+                              border-left-style: solid
+                              border-color: rgb(34, 154, 210)
+                          - type: state-label
+                            # entity: lawn_mower.sileno
+                            # attribute: last_error_code
+                            entity: sensor.sileno
+                            prefix: "Meldung: "
+                            style:
+                              top: 70%
+                              left: 1%
+                              color: '#ffffff'
+                              transform: translate(0%,-50%)
+                              pointer-events: none
+                              font-family: Trebuchet MS
+                              font-size: 80%
+                              font-weight: bold
+                              border-left-style: solid
+                              border-color: rgb(34, 154, 210)
+                          # bottom
+                          - type: icon
+                            icon: mdi:play
+                            tap_action:
+                              action: call-service
+                              service: lawn_mower.start_mowing
+                              service_data:
+                                  entity_id: lawn_mower.sileno
+                            style:
+                            top: 90%
+                            left: 35%
+                            color: '#3090C7'
+                          - type: icon
+                            icon: mdi:stop
+                            tap_action:
+                              action: call-service
+                              service: lawn_mower.pause
+                              service_data:
+                                  entity_id: lawn_mower.sileno
+                            style:
+                            top: 90%
+                            left: 50%
+                            color: '#3090C7'
+                          - type: icon
+                            icon: mdi:home
+                            tap_action:
+                              action: call-service
+                              service: lawn_mower.dock
+                              service_data:
+                                  entity_id: lawn_mower.sileno
+                            style:
+                            top: 90%
+                            left: 65%
+                            color: '#3090C7'
+                          # right
+                          - type: state-label
+                            entity: lawn_mower.sileno
+                            attribute: rf_link_state
+                            #prefix: "Netzwerk: "
+                            style:
+                            top: 10%
+                            right: 1%
+                            color: rgb(255, 255, 255)
+                            transform: translate(0%,-50%)
+                            pointer-events: none
+                            font-family: Trebuchet MS
+                            font-size: 90%
+                            font-weight: bold
+                            border-color: rgb(34, 154, 210)
+                            background-color: '#3090C7'
+                            border-radius: 6px
+                          - type: state-label
+                            entity: lawn_mower.sileno
+                            attribute: rf_link_level
+                            prefix: "Level: "
+                            style:
+                              top: 40%
+                              right: 1%
+                              color: '#ffffff'
+                              transform: translate(0%,-50%)
+                              pointer-events: none
+                              font-family: Trebuchet MS
+                              font-size: 76%
+                              font-weight: bold
+                              border-right-style: solid
+                              border-color: rgb(34, 154, 210)
+                      - type: entities
+                        entities:
+                        - entity: sensor.sileno_battery_level
 
       - type: vertical-stack
         title: Garage
@@ -1547,9 +1660,14 @@ views:
           - type: glance
             columns: 3
             entities:
-              - light.shelly_garage1
-              - light.shelly_garage2
-              - cover.relay_garage
+              - entity: light.shelly_garage1
+                name: Kleiner Raum
+                icon: mdi:lightbulb-fluorescent-tube
+              - entity: light.shelly_garage2
+                name: Großer Raum
+                icon: mdi:lightbulb-fluorescent-tube
+              - entity: cover.relay_garage
+                name: Garagentor
               - binary_sensor.garagentor
               - binary_sensor.garagentur
               - entity: switch.aussenkuhlschrank
@@ -1828,7 +1946,9 @@ views:
           - type: conditional
             conditions:
               - entity: sensor.go_echarger_power_total
-                state_not: unavailable
+                state_not:
+                  - unknown
+                  - unavailable
             card:
                 type: entities
                 title: Wallbox
@@ -1848,9 +1968,11 @@ views:
 
       - type: conditional
         conditions:
-          - entity:
-                - sensor.ds18b20_pool_temperature
-            state_not: "unknown"
+          - condition: state
+            entity: switch.poolpump
+            state_not:
+              - unknown
+              - unavailable
         card:
             type: vertical-stack
             cards:
@@ -2144,7 +2266,9 @@ views:
           - type: conditional
             conditions:
               - entity: sensor.go_echarger_power_total
-                state_not: unavailable
+                state_not:
+                  - unknown
+                  - unavailable
             card:
                 type: gauge
                 name: Ladeleistung
@@ -2159,7 +2283,9 @@ views:
           - type: conditional
             conditions:
               - entity: sensor.go_echarger_power_total
-                state_not: unavailable
+                state_not:
+                  - unknown
+                  - unavailable
             card:
                 type: entities
                 title: Wallbox

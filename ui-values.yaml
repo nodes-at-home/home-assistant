@@ -15,51 +15,61 @@ views:
             cards:
               - type: sensor
                 entity: sensor.dht22_lounge_pressure
+                name: Wohnzimmer
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.ds18b20_pool_temperature
+                name: Pool
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.rain_garden_precipitation_last7d
+                name: Letzte 7 Tage
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.rain_garden_precipitation_last6d
+                name: Letzte 6 Tage
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.rain_garden_precipitation_last5d
+                name: Letzte 5 Tage
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.rain_garden_precipitation_last4d
+                name: Letzte 4 Tage
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.rain_garden_precipitation_last3d
+                name: Letzte 3 Tage
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.rain_garden_precipitation_last2d
+                name: Letzte 2 Tage
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.rain_garden_precipitation_last24h
+                name: Letzte 24 Stunden
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.rain_garden_precipitation
+                name: Aktuell
                 graph: line
                 detail: 2
                 hours_to_show: 24
@@ -67,26 +77,31 @@ views:
             cards:
               - type: sensor
                 entity: sensor.dht22_lounge_temperature
+                name: Wohnzimmer
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.dht22_terrace_temperature
+                name: Terrasse
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.dht22_roof_temperature
+                name: Dachboden
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.relay_garage_temperature
+                name: Garage
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.dht11_utilityroom_temperature
+                name: Hauswirtschaftsraum
                 graph: line
                 detail: 2
                 hours_to_show: 24
@@ -95,26 +110,31 @@ views:
               - type: sensor
                 icon: mdi:show_chart
                 entity: sensor.dht22_lounge_humidity
+                name: Wohnzimmer
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.dht22_terrace_humidity
+                name: Terrasse
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.dht22_roof_humidity
+                name: Dachboden
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.relay_garage_humidity
+                name: Garage
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.dht11_utilityroom_humidity
+                name: Hauswirtschaftsraum
                 graph: line
                 detail: 2
                 hours_to_show: 24
@@ -123,26 +143,31 @@ views:
               - type: sensor
                 icon: mdi:show_chart
                 entity: sensor.dht22_lounge_tau
+                name: Wohnzimmer
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.dht22_terrace_tau
+                name: Terrasse
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.dht22_roof_tau
+                name: Dachboden
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.relay_garage_tau
+                name: Garage
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.dht11_utilityroom_tau
+                name: Hauswirtschaftsraum
                 graph: line
                 detail: 2
                 hours_to_show: 24
@@ -150,21 +175,25 @@ views:
             cards:
               - type: sensor
                 entity: sensor.hochbeet_vorne_soil_temperature
+                name: Hochbeet Vorne
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.hochbeet_hinten_soil_temperature
+                name: Hochbeet Hinten
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.gemusebeet_hinten_soil_temperature
+                name: Gemüsebeet Hinten
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.gemusebeet_vorne_soil_temperature
+                name: Gemüsebeet Vorne
                 graph: line
                 detail: 2
                 hours_to_show: 24
@@ -174,21 +203,25 @@ views:
             cards:
               - type: sensor
                 entity: sensor.hochbeet_vorne_soil_humidity
+                name: Hochbeet Vorne
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.hochbeet_hinten_soil_humidity
+                name: Hochbeet Hinten
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.gemusebeet_hinten_soil_humidity
+                name: Gemüsebeet Hinten
                 graph: line
                 detail: 2
                 hours_to_show: 24
               - type: sensor
                 entity: sensor.gemusebeet_vorne_soil_humidity
+                name: Gemüsebeet Vorne
                 graph: line
                 detail: 2
                 hours_to_show: 24
