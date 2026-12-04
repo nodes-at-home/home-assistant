@@ -993,6 +993,11 @@ views:
               - entity: climate.room_climate_hauswirtschaftsraum
                 name: Thermostat
               - switch.waschmaschine
+              - entity: sensor.siemens_876070392600000604_active_program
+                name: Waschtrockner
+                icon: mdi:washing-machine
+              - entity: binary_sensor.siemens_876070392600000604_bsh_common_status_doorstate
+                name: Waschtrockner
               - switch.rechenzentrum
               - entity: switch.shelly_rack1
                 name: Router
@@ -1679,7 +1684,7 @@ views:
               - binary_sensor.wassermelder
               - entity: binary_sensor.rauchmelder_garage
                 name: Rauchmelder
-      
+
       - type: vertical-stack
         title: Auto
         cards:
