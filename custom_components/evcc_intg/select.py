@@ -69,7 +69,7 @@ async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry, add_
                 tag=a_stub.tag,
                 lp_idx=lp_api_index,
                 key=f"{lp_id_addon}_{the_key}",
-                translation_key=the_key,
+                translation_key=f"{the_key}_alt" if (a_stub.tag == Tag.MODE_SMART and (lp_is_heating or lp_is_integrated)) else the_key,
                 name_addon=lp_name_addon if multi_loadpoint_config else None,
                 icon=a_stub.icon,
                 device_class=a_stub.device_class,
@@ -311,7 +311,7 @@ class EvccSelect(EvccBaseEntity, SelectEntity):
             # _LOGGER.error(f"{self.tag.json_key} {self.lp_idx} {value}")
             if value is None or value == "":
                 # we must patch an empty vehicle_id to 'null' to avoid the select option being set to 'unknown'
-                if Tag.LP_VEHICLENAME.json_key == self.tag.json_key:
+                if (Tag.BATTERYMODE == self.tag) or (Tag.LP_VEHICLENAME.json_key == self.tag.json_key):
                     value = "null"
                 else:
                     value = 'unknown'
@@ -347,7 +347,7 @@ class EvccSelect(EvccBaseEntity, SelectEntity):
 
     async def async_select_option(self, option: str) -> None:
         try:
-            if "null" == str(option):
+            if "null" == str(option).lower():
                 await self.coordinator.async_write_tag(self.tag, None, self)
             else:
                 #if Tag.LP_VEHICLENAME == self.tag:
@@ -376,13 +376,3 @@ class EvccSelect(EvccBaseEntity, SelectEntity):
 
         except ValueError:
             return "unavailable"
-
-    @property
-    def available(self) -> bool:
-        is_avail = super().available
-        if self.tag == Tag.ALWAYS_CHARGE:
-            # alwayscharge is only available when the mode is set to 'smart'...
-            # otherwise it will be hidden in the UI
-            mode_value = self.coordinator.read_tag(Tag.MODE_SMART, self.lp_idx)
-            is_avail = is_avail and (mode_value is not None and mode_value == "smart")
-        return is_avail

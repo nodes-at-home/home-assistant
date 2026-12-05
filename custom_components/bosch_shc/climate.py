@@ -12,20 +12,29 @@ from boschshcpy import (
     SHCSession,
 )
 from boschshcpy.exceptions import JSONRPCError, SHCException
+from homeassistant.components import climate as ha_climate
 from homeassistant.components.climate import ClimateEntity
 from homeassistant.components.climate.const import (
-    ATTR_HVAC_MODE,
     ClimateEntityFeature,
     HVACAction,
     HVACMode,
 )
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import ATTR_TEMPERATURE, UnitOfTemperature
+from homeassistant.const import UnitOfTemperature
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import LOGGER
 from .entity import SHCEntity, device_excluded
+
+if hasattr(ha_climate, "ClimateServiceArgument"):
+    _ARG_HVAC_MODE: str = ha_climate.ClimateServiceArgument.HVAC_MODE
+    _ARG_TEMPERATURE: str = ha_climate.ClimateServiceArgument.TEMPERATURE
+else:
+    # Keep the action keys available on older supported Home Assistant versions.
+    _ARG_HVAC_MODE = "hvac_mode"
+    _ARG_TEMPERATURE = "temperature"
+
 
 PARALLEL_UPDATES = 1
 
@@ -36,6 +45,11 @@ PARALLEL_UPDATES = 1
 PRESET_BOOST = "boost"
 PRESET_ECO = "eco"
 PRESET_NONE = "none"
+
+
+# HA 2026.11 replaced the overridable ``temperature_unit``/``current_temperature``/
+# ``target_temperature`` with ``native_*`` names and warns about the old ones.
+_NATIVE_TEMPS = hasattr(ClimateEntity, "native_current_temperature")
 
 
 async def async_setup_entry(
@@ -125,15 +139,26 @@ class ClimateControl(SHCEntity, ClimateEntity):  # type: ignore[misc]
         """Name of the device."""
         return self._room_label
 
-    @property
-    def temperature_unit(self) -> str:
+    def _celsius(self) -> str:
         """Return the temperature unit."""
         return UnitOfTemperature.CELSIUS  # type: ignore[no-any-return]
 
-    @property
-    def current_temperature(self) -> float | None:
+    def _measured_temperature(self) -> float | None:
         """Return the current temperature."""
         return self._device.temperature  # type: ignore[no-any-return]
+
+    def _setpoint_temperature(self) -> float | None:
+        """Return the target temperature setpoint."""
+        return self._device.setpoint_temperature  # type: ignore[no-any-return]
+
+    if _NATIVE_TEMPS:
+        native_temperature_unit = property(_celsius)  # type: ignore[misc,assignment,unused-ignore]
+        native_current_temperature = property(_measured_temperature)  # type: ignore[misc,assignment,unused-ignore]
+        native_target_temperature = property(_setpoint_temperature)  # type: ignore[misc,assignment,unused-ignore]
+    else:
+        temperature_unit = property(_celsius)  # type: ignore[misc,assignment,unused-ignore]
+        current_temperature = property(_measured_temperature)  # type: ignore[misc,assignment,unused-ignore]
+        target_temperature = property(_setpoint_temperature)  # type: ignore[misc,assignment,unused-ignore]
 
     @property
     def max_temp(self) -> float:
@@ -144,11 +169,6 @@ class ClimateControl(SHCEntity, ClimateEntity):  # type: ignore[misc]
     def min_temp(self) -> float:
         """Return the minimum temperature allowed."""
         return 5.0
-
-    @property
-    def target_temperature(self) -> float | None:
-        """Return the target temperature setpoint."""
-        return self._device.setpoint_temperature  # type: ignore[no-any-return]
 
     @property
     def target_temperature_step(self) -> float:
@@ -262,13 +282,13 @@ class ClimateControl(SHCEntity, ClimateEntity):  # type: ignore[misc]
 
     async def async_set_temperature(self, **kwargs: Any) -> None:
         """Set the temperature."""
-        temperature = kwargs.get(ATTR_TEMPERATURE)
+        temperature = kwargs.get(_ARG_TEMPERATURE)
         if temperature is None:
             return
 
         # P2-B: call async_set_hvac_mode BEFORE the OFF guard so that a
         # combined temperature+mode call can change the mode first.
-        requested_hvac_mode = kwargs.get(ATTR_HVAC_MODE)  # type: ignore[assignment]
+        requested_hvac_mode = kwargs.get(_ARG_HVAC_MODE)  # type: ignore[assignment]
         # set_temperature args may provide HVAC mode as well
         hvac_mode_write_succeeded = await self._async_apply_hvac_mode(
             requested_hvac_mode  # type: ignore[arg-type]
@@ -405,10 +425,16 @@ class ClimateControl(SHCEntity, ClimateEntity):  # type: ignore[misc]
             return
 
         try:
-            if self._device.supports_boost_mode and self._device.boost_mode:
+            if (
+                preset_mode != PRESET_BOOST
+                and self._device.supports_boost_mode
+                and self._device.boost_mode
+            ):
                 await self._device.async_set_boost_mode(False)
-            if getattr(self._device, "supports_eco", False) and getattr(
-                self._device, "low", False
+            if (
+                preset_mode != PRESET_ECO
+                and getattr(self._device, "supports_eco", False)
+                and getattr(self._device, "low", False)
             ):
                 await self._device.async_set_low(False)
 
@@ -425,9 +451,29 @@ class ClimateControl(SHCEntity, ClimateEntity):  # type: ignore[misc]
             )
 
     async def async_turn_on(self) -> None:
-        """Turn the climate device on."""
-        if self.hvac_mode == HVACMode.OFF:
-            await self.async_set_hvac_mode(HVACMode.AUTO)
+        """Turn the climate device on, resuming the previous operation mode.
+
+        OFF only writes hvacControlMode, so switching it back to HEATING (or
+        COOLING) leaves operationMode untouched and the room returns in
+        whichever of Auto/Manual it had before. #460
+        """
+        if self.hvac_mode != HVACMode.OFF:
+            return
+        control_mode = (
+            "COOLING"
+            if self._device.supports_cooling and self._device.cooling_mode
+            else "HEATING"
+        )
+        try:
+            if self.preset_mode == PRESET_ECO:
+                await self._device.async_set_low(False)
+            await self._device.async_set_hvac_control_mode(control_mode)
+        except (JSONRPCError, SHCException) as err:
+            LOGGER.warning(
+                "Failed to turn on device %s: %s",
+                self.device_name,
+                err,
+            )
 
     async def async_turn_off(self) -> None:
         """Turn the climate device off."""
@@ -446,7 +492,10 @@ class HeatingCircuit(SHCEntity, ClimateEntity):  # type: ignore[misc]
 
     _attr_target_temperature_step = 0.5
     _enable_turn_on_off_backwards_compatibility = False
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    if _NATIVE_TEMPS:
+        _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
+    else:
+        _attr_temperature_unit = UnitOfTemperature.CELSIUS  # type: ignore[misc,unused-ignore]
     _attr_hvac_modes = [HVACMode.AUTO, HVACMode.HEAT]
     _attr_supported_features = ClimateEntityFeature.TARGET_TEMPERATURE
 
@@ -478,15 +527,20 @@ class HeatingCircuit(SHCEntity, ClimateEntity):  # type: ignore[misc]
         self._attr_unique_id = f"{device.root_device_id}_{device.id}"
         self._device: SHCHeatingCircuit = device  # type: ignore[assignment]
 
-    @property
-    def current_temperature(self) -> float | None:
+    def _no_measured_temperature(self) -> float | None:
         """Heating circuits expose no measured temperature."""
         return None
 
-    @property
-    def target_temperature(self) -> float | None:
+    def _setpoint_temperature(self) -> float | None:
         """Return the setpoint temperature."""
         return self._device.setpoint_temperature  # type: ignore[no-any-return]
+
+    if _NATIVE_TEMPS:
+        native_current_temperature = property(_no_measured_temperature)  # type: ignore[misc,assignment,unused-ignore]
+        native_target_temperature = property(_setpoint_temperature)  # type: ignore[misc,assignment,unused-ignore]
+    else:
+        current_temperature = property(_no_measured_temperature)  # type: ignore[misc,assignment,unused-ignore]
+        target_temperature = property(_setpoint_temperature)  # type: ignore[misc,assignment,unused-ignore]
 
     @property
     def hvac_mode(self) -> HVACMode:
@@ -502,14 +556,14 @@ class HeatingCircuit(SHCEntity, ClimateEntity):  # type: ignore[misc]
 
     async def async_set_temperature(self, **kwargs: Any) -> None:
         """Set a new setpoint temperature, applying a combined hvac_mode."""
-        hvac_mode = kwargs.get(ATTR_HVAC_MODE)
+        hvac_mode = kwargs.get(_ARG_HVAC_MODE)
         if (
             hvac_mode in self.hvac_modes
             and hvac_mode != self.hvac_mode
             and not await self._write_hvac_mode(hvac_mode)
         ):
             return
-        temperature = kwargs.get(ATTR_TEMPERATURE)
+        temperature = kwargs.get(_ARG_TEMPERATURE)
         if temperature is None:
             return
         if self.min_temp <= temperature <= self.max_temp:

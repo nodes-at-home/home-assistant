@@ -323,9 +323,13 @@ async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry, add_
                     for a_meter_device_id, a_meter_object in meter_devices_data.items():
                         a_meter_device_has_error = False
                         for a_key, a_value in a_meter_object.items():
-                            if "error" in a_value and a_value["error"] is not None and len(a_value["error"]) > 0:
-                                a_meter_device_has_error = True
-                                break
+                            if isinstance(a_value, dict):
+                                error_val = a_value.get("error")
+                                if error_val is not None and len(error_val) > 0:
+                                    a_meter_device_has_error = True
+                                    break
+                            else:
+                                _LOGGER.debug(f"SENSOR _check_for_entities_to_enabled(): {a_meter_device_id} - {a_meter_object} VALUE IS NO DICT ?! key: {a_key} - value:{a_value}")
                         if not a_meter_device_has_error:
                             avail_data_count +=1
 
@@ -541,7 +545,7 @@ class EvccSensor(EvccBaseEntity, SensorEntity, RestoreEntity):
 
                         return return_obj
             except (IndexError, ValueError, TypeError, KeyError) as ex:
-                _LOGGER.info(f"Error reading tag {self.tag} ({self.lp_idx}): {ex}")
+                _LOGGER.info(f"extra_state_attributes(): Error reading tag {self.tag} ({self.lp_idx}): {ex}")
 
         elif self.tag in [Tag.FORECAST_GRID, Tag.FORECAST_SOLAR, Tag.FORECAST_FEEDIN, Tag.FORECAST_PLANNER]:
             data = self.coordinator.read_tag(self.tag)
@@ -592,7 +596,7 @@ class EvccSensor(EvccBaseEntity, SensorEntity, RestoreEntity):
                                 return {"suggestion": suggestion_obj}
 
                 except (IndexError, ValueError, TypeError, KeyError) as ex:
-                    _LOGGER.info(f"Error reading tag {self.tag} ({self.lp_idx}): {ex}")
+                    _LOGGER.info(f"extra_state_attributes(): Error reading tag {self.tag} ({self.lp_idx}): {ex}")
 
         return {}
 
@@ -614,7 +618,7 @@ class EvccSensor(EvccBaseEntity, SensorEntity, RestoreEntity):
                             elif isinstance(start_entry, str):
                                 parse_from_RFC3339 = True
                             else:
-                                _LOGGER.error(f"Invalid start_entry type {ts_entry} {type(ts_entry).__name__}")
+                                _LOGGER.error(f"Invalid start_entry type {start_entry} {type(start_entry).__name__}")
 
                             if parse_from_RFC3339 is not None:
                                 start_dt = datetime.fromisoformat(start_entry).astimezone(timezone.utc) if parse_from_RFC3339 else datetime.fromtimestamp(start_entry, tz=timezone.utc)
@@ -720,6 +724,7 @@ class EvccSensor(EvccBaseEntity, SensorEntity, RestoreEntity):
                 # can use the 'evcc_internal_id'
                 value = self.coordinator.read_tag(self.tag, self.lp_idx, self.evcc_internal_id)
 
+            org_value = value
             if hasattr(self.entity_description, "json_idx") and self.entity_description.json_idx is not None:
                 for idx, key in enumerate(self.entity_description.json_idx):
                     if isinstance(value, (list, dict)):
@@ -748,6 +753,11 @@ class EvccSensor(EvccBaseEntity, SensorEntity, RestoreEntity):
                 else:
                     # if the value is a list (or dict), but could not be extracted (cause of none matching indices) we need
                     # to purge the value to None!
+                    try:
+                        if org_value is not None and len(org_value) > 0:
+                            _LOGGER.debug(f"native_value(): {self.tag} {self.entity_id} COULD NOT extract value [json_idx: {self.entity_description.json_idx}] from {org_value}")
+                    except:
+                        pass # ignore possible errors cause be simple debug log...
                     value = None
 
             if value is None or len(str(value)) == 0:

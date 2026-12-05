@@ -4111,6 +4111,19 @@ $ec08780371c7cdf9$exports.formatNumberToParts = $ec08780371c7cdf9$var$formatNumb
 $ec08780371c7cdf9$exports.getDefaultFormatOptions = $ec08780371c7cdf9$var$getDefaultFormatOptions;
 
 
+const $0b0bca794600042c$export$19334a532d952903 = [
+    'power',
+    'apparent_power',
+    'reactive_power',
+    'energy',
+    'reactive_energy',
+    'current',
+    'gas',
+    'monetary',
+    'volume',
+    'water'
+];
+const $0b0bca794600042c$var$sumDeviceClasses = new Set($0b0bca794600042c$export$19334a532d952903);
 /**
  * Filters entities by device class and ensures they are numeric
  */ const $0b0bca794600042c$var$getNumericEntitiesByClass = (entities, deviceClass)=>{
@@ -4132,10 +4145,11 @@ $ec08780371c7cdf9$exports.getDefaultFormatOptions = $ec08780371c7cdf9$var$getDef
     return uomGroups;
 };
 /**
- * Calculates average for a group of entities
- */ const $0b0bca794600042c$var$calculateGroupAverage = (groupEntities, uom, deviceClass)=>{
+ * Aggregates one unit group. Sum classes store the total; everything else stores the mean.
+ * The result still uses the `average` field so display code does not need a second value.
+ */ const $0b0bca794600042c$var$calculateGroupAggregate = (groupEntities, uom, deviceClass)=>{
     const sum = groupEntities.reduce((total, entity)=>total + Number(entity.state), 0);
-    const average = sum / groupEntities.length;
+    const average = $0b0bca794600042c$var$sumDeviceClasses.has(deviceClass) ? sum : sum / groupEntities.length;
     return {
         states: groupEntities,
         uom: uom,
@@ -4151,7 +4165,7 @@ $ec08780371c7cdf9$exports.getDefaultFormatOptions = $ec08780371c7cdf9$var$getDef
     if (classEntities.length === 0) return [];
     const uomGroups = $0b0bca794600042c$var$groupEntitiesByUom(classEntities);
     const averages = [];
-    for (const [uom, groupEntities] of uomGroups)if (groupEntities.length > 0) averages.push($0b0bca794600042c$var$calculateGroupAverage(groupEntities, uom, deviceClass));
+    for (const [uom, groupEntities] of uomGroups)if (groupEntities.length > 0) averages.push($0b0bca794600042c$var$calculateGroupAggregate(groupEntities, uom, deviceClass));
     return averages;
 };
 const $0b0bca794600042c$export$499e7395a53e0376 = (entities, deviceClasses)=>{
@@ -13247,7 +13261,7 @@ $1e8946f92a148373$exports.customCards = $1e8946f92a148373$var$customCardsWindow.
 
 
 var $649c526c16197344$exports = {};
-$649c526c16197344$exports = JSON.parse("{\"name\":\"room-summary-card\",\"version\":\"2.4.0\",\"author\":{\"name\":\"Patrick Masters\",\"url\":\"https://curiouscat.consulting/projects/ha-room-summary-card?utm_source=github-room-summary-card&utm_medium=package-metadata&utm_campaign=oss-presence&utm_content=author-url\"},\"license\":\"ISC\",\"prettier\":\"@homeassistant-extras/config/prettier\",\"description\":\"Custom card Home Assistant which can show a summary of room entities.\",\"homepage\":\"https://homeassistant-extras.github.io/room-summary-card/\",\"repository\":{\"type\":\"git\",\"url\":\"https://github.com/homeassistant-extras/room-summary-card.git\"},\"bugs\":{\"url\":\"https://github.com/homeassistant-extras/room-summary-card/issues\"},\"source\":\"src/index.ts\",\"module\":\"dist/room-summary-card.js\",\"targets\":{\"module\":{\"includeNodeModules\":true}},\"@parcel/resolver-default\":{\"packageExports\":true},\"scripts\":{\"watch\":\"parcel watch\",\"build\":\"parcel build\",\"lint\":\"eslint .\",\"lint:fix\":\"eslint . --fix\",\"format\":\"prettier --write .\",\"pass\":\"yarn format && yarn typecheck && yarn lint && yarn test\",\"typecheck\":\"tsc --noEmit && tsc -p tsconfig.test.json --noEmit\",\"test\":\"TS_NODE_PROJECT='./tsconfig.test.json' mocha\",\"test:coverage\":\"nyc yarn test\",\"test:watch\":\"TS_NODE_PROJECT='./tsconfig.test.json' mocha --watch\",\"test:e2e\":\"playwright test\",\"test:e2e:auth\":\"source .env && npx playwright codegen --save-storage=$PLAYWRIGHT_HA_STORAGE_STATE $PLAYWRIGHT_HA_ORIGIN\",\"update\":\"npx npm-check-updates -u && yarn install\"},\"devDependencies\":{\"@eslint/js\":\"^10.0.1\",\"@homeassistant-extras/config\":\"^0.3.1\",\"@istanbuljs/nyc-config-typescript\":\"^1.0.2\",\"@open-wc/testing\":\"^5.0.0\",\"@parcel/transformer-inline-string\":\"^2.16.4\",\"@playwright/test\":\"^1.64.0\",\"@testing-library/dom\":\"^10.4.2\",\"@trivago/prettier-plugin-sort-imports\":\"^6.0.2\",\"@types/chai\":\"^5.2.3\",\"@types/jsdom\":\"^30.0.0\",\"@types/mocha\":\"^10.0.10\",\"@types/node\":\"^26.6.4\",\"@types/sinon\":\"^22.0.0\",\"chai\":\"^6.3.0\",\"eslint\":\"^10.12.0\",\"eslint-plugin-lit\":\"^2.3.1\",\"eslint-plugin-wc\":\"^3.1.0\",\"globals\":\"^17.13.0\",\"jsdom\":\"^30.1.2\",\"mocha\":\"^12.0.3\",\"nyc\":\"^18.0.0\",\"parcel\":\"^2.16.4\",\"prettier\":\"3.9.9\",\"prettier-plugin-organize-imports\":\"^4.3.0\",\"sinon\":\"^22.1.0\",\"ts-node\":\"^10.9.2\",\"tsconfig-paths\":\"^4.2.0\",\"typescript\":\"^6.0.3\",\"typescript-eslint\":\"^8.71.1\"},\"dependencies\":{\"@homeassistant-extras/hass\":\"^0.8.0\",\"@lit/task\":\"^1.0.3\",\"async-memoize-one\":\"^1.2.1\",\"fast-deep-equal\":\"^3.1.3\",\"lit\":\"^3.3.3\",\"memoize-one\":\"^6.0.0\"}}");
+$649c526c16197344$exports = JSON.parse("{\"name\":\"room-summary-card\",\"version\":\"2.5.0\",\"author\":{\"name\":\"Patrick Masters\",\"url\":\"https://curiouscat.consulting/projects/ha-room-summary-card?utm_source=github-room-summary-card&utm_medium=package-metadata&utm_campaign=oss-presence&utm_content=author-url\"},\"license\":\"ISC\",\"prettier\":\"@homeassistant-extras/config/prettier\",\"description\":\"Custom card Home Assistant which can show a summary of room entities.\",\"homepage\":\"https://homeassistant-extras.github.io/room-summary-card/\",\"repository\":{\"type\":\"git\",\"url\":\"https://github.com/homeassistant-extras/room-summary-card.git\"},\"bugs\":{\"url\":\"https://github.com/homeassistant-extras/room-summary-card/issues\"},\"source\":\"src/index.ts\",\"module\":\"dist/room-summary-card.js\",\"targets\":{\"module\":{\"includeNodeModules\":true}},\"@parcel/resolver-default\":{\"packageExports\":true},\"scripts\":{\"watch\":\"parcel watch\",\"build\":\"parcel build\",\"lint\":\"eslint .\",\"lint:fix\":\"eslint . --fix\",\"format\":\"prettier --write .\",\"pass\":\"yarn format && yarn typecheck && yarn lint && yarn test\",\"typecheck\":\"tsc --noEmit && tsc -p tsconfig.test.json --noEmit\",\"test\":\"TS_NODE_PROJECT='./tsconfig.test.json' mocha\",\"test:coverage\":\"nyc yarn test\",\"test:watch\":\"TS_NODE_PROJECT='./tsconfig.test.json' mocha --watch\",\"test:e2e\":\"playwright test\",\"test:e2e:auth\":\"source .env && npx playwright codegen --save-storage=$PLAYWRIGHT_HA_STORAGE_STATE $PLAYWRIGHT_HA_ORIGIN\",\"update\":\"npx npm-check-updates -u && yarn install\"},\"devDependencies\":{\"@eslint/js\":\"^10.0.1\",\"@homeassistant-extras/config\":\"^0.3.1\",\"@istanbuljs/nyc-config-typescript\":\"^1.0.2\",\"@open-wc/testing\":\"^5.0.0\",\"@parcel/transformer-inline-string\":\"^2.16.4\",\"@playwright/test\":\"^1.65.0\",\"@testing-library/dom\":\"^10.4.2\",\"@trivago/prettier-plugin-sort-imports\":\"^6.0.2\",\"@types/chai\":\"^5.2.3\",\"@types/jsdom\":\"^30.0.0\",\"@types/mocha\":\"^10.0.10\",\"@types/node\":\"^26.6.6\",\"@types/sinon\":\"^22.0.2\",\"chai\":\"^6.3.0\",\"eslint\":\"^10.14.0\",\"eslint-plugin-lit\":\"^2.3.1\",\"eslint-plugin-wc\":\"^3.1.0\",\"globals\":\"^17.14.0\",\"jsdom\":\"^31.0.0\",\"mocha\":\"^12.0.3\",\"nyc\":\"^18.0.0\",\"parcel\":\"^2.16.4\",\"prettier\":\"3.9.10\",\"prettier-plugin-organize-imports\":\"^4.3.0\",\"sinon\":\"^22.1.0\",\"ts-node\":\"^10.9.2\",\"tsconfig-paths\":\"^4.2.0\",\"typescript\":\"^6.0.3\",\"typescript-eslint\":\"^8.72.1\"},\"dependencies\":{\"@homeassistant-extras/hass\":\"^0.8.0\",\"@lit/task\":\"^1.0.3\",\"async-memoize-one\":\"^1.2.5\",\"fast-deep-equal\":\"^3.1.3\",\"lit\":\"^3.3.3\",\"memoize-one\":\"^6.0.0\"}}");
 
 
 // Register the custom element with the browser

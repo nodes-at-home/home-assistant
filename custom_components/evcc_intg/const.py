@@ -55,21 +55,23 @@ If you have any issues with this you need to open an issue here:
 
 CONF_INCLUDE_EVCC: Final = "include_evcc"
 CONF_PURGE_ALL: Final = "purge_all_devices"
-CONF_USE_WS= "use_websocket"
+CONF_USE_WS: Final = "use_websocket"
 CONF_EXTENDED_VEHICLE_DATA: Final = "extended_vehicle_data"
 CONF_EXTENDED_VEHICLE_DATA_INTERVAL: Final = "extended_vehicle_data_interval"
 CONF_EXTENDED_METER_DATA: Final = "extended_meter_data"
 CONF_EXTENDED_METER_DATA_INTERVAL: Final = "extended_meter_data_interval"
 
 EVCC_JSON_KEY_NAME: Final = "evccName"
-EVCC_JSON_ORIGIN_OBJECT = "originObject"
+EVCC_JSON_ORIGIN_OBJECT: Final = "originObject"
 
 SERVICE_SET_LOADPOINT_PLAN: Final = "set_loadpoint_plan"
 SERVICE_SET_VEHICLE_PLAN: Final = "set_vehicle_plan"
 SERVICE_DEL_LOADPOINT_PLAN: Final = "del_loadpoint_plan"
 SERVICE_DEL_VEHICLE_PLAN: Final = "del_vehicle_plan"
-SERVICE_ACTIVATE_LOADPOINT = "activate_loadpoint"
-SERVICE_DEACTIVATE_LOADPOINT = "deactivate_loadpoint"
+SERVICE_ACTIVATE_LOADPOINT: Final = "activate_loadpoint"
+SERVICE_DEACTIVATE_LOADPOINT: Final = "deactivate_loadpoint"
+SERVICE_SET_OPTIMIZER_RISK_PROFILE: Final = "set_optimizer_risk_profile"
+SERVICE_DEL_OPTIMIZER_RISK_PROFILE: Final = "del_optimizer_risk_profile"
 
 # Map tags to their content keys
 TAG_TO_CONTENT_KEY: Final = {
@@ -326,8 +328,8 @@ BUTTONS_ENTITIES = [
     ),
     # POST /api/optimize - evcc ignores it while the (experimental) optimizer is off
     ExtButtonEntityDescription(
-        tag=Tag.OPTIMIZE,
-        key=Tag.OPTIMIZE.entity_key,
+        tag=Tag.OPTIMIZE_REFRESH,
+        key=Tag.OPTIMIZE_REFRESH.entity_key,
         payload=IS_TRIGGER,
         icon="mdi:refresh",
         entity_registry_enabled_default=False,
@@ -408,6 +410,18 @@ NUMBER_ENTITIES = [
         native_unit_of_measurement="@@@/kWh",
         entity_registry_enabled_default=False
     ),
+    ExtNumberEntityDescription(
+        tag=Tag.OPTIMIZERPROFILEPERCENTILE,
+        key=Tag.OPTIMIZERPROFILEPERCENTILE.json_key,
+        entity_category=EntityCategory.CONFIG,
+        icon="mdi:calculator-variant-outline",
+        mode=NumberMode.BOX,
+        native_max_value=100,
+        native_min_value=0,
+        native_step=1,
+        native_unit_of_measurement=PERCENTAGE,
+        entity_registry_enabled_default=False
+    )
 ]
 NUMBER_ENTITIES_PER_LOADPOINT = [
     ExtNumberEntityDescriptionStub(
@@ -557,6 +571,14 @@ SELECT_ENTITIES = [
         entity_category=EntityCategory.CONFIG,
         icon="mdi:battery-sync-outline",
         options=Tag.BATTERYMODE.options,
+        entity_registry_enabled_default=False
+    ),
+    ExtSelectEntityDescription(
+        tag=Tag.OPTIMIZERAUTOMATIC,
+        key=Tag.OPTIMIZERAUTOMATIC.json_key,
+        entity_category=EntityCategory.CONFIG,
+        icon="mdi:auto-fix",
+        options=Tag.OPTIMIZERAUTOMATIC.options,
         entity_registry_enabled_default=False
     ),
 ]
@@ -2146,6 +2168,33 @@ SENSOR_ENTITIES_PER_VEHICLE = [
         suggested_display_precision=1,
         entity_registry_enabled_default=True
     ),
+    ExtSensorEntityDescriptionStub(
+        tag=Tag.VEHICLECAPACTY,
+        icon="mdi:battery",
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+        device_class=None,
+        suggested_display_precision=1,
+        entity_registry_enabled_default=True
+    ),
+    ExtSensorEntityDescriptionStub(
+        tag=Tag.VEHICLELIMITSOC,
+        icon="mdi:battery-charging",
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=PERCENTAGE,
+        device_class=None,
+        suggested_display_precision=0,
+        entity_registry_enabled_default=True
+    ),
+    ExtSensorEntityDescriptionStub(
+        tag=Tag.VEHICLEMINSOC,
+        icon="mdi:battery-charging",
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=PERCENTAGE,
+        device_class=None,
+        suggested_display_precision=0,
+        entity_registry_enabled_default=True
+    ),
 
     # the VEHICLE CONFIGURATION Sensors...
     ExtSensorEntityDescriptionStub(
@@ -2357,7 +2406,15 @@ SWITCH_ENTITIES = [
         entity_category=EntityCategory.CONFIG,
         device_class=None,
         entity_registry_enabled_default=False
-    )
+    ),
+    ExtSwitchEntityDescription(
+        tag=Tag.OPTIMIZER,
+        key=Tag.OPTIMIZER.json_key,
+        icon="mdi:calculator-variant-outline",
+        entity_category=EntityCategory.CONFIG,
+        device_class=None,
+        entity_registry_enabled_default=False
+    ),
 ]
 SWITCH_ENTITIES_PER_LOADPOINT = [
     ExtSwitchEntityDescriptionStub(

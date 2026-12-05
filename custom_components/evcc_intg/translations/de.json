@@ -89,6 +89,23 @@
         "config_entry_id": {"name": "evcc Instanz", "description": "Nur nötig, wenn mehr als eine evcc Instanz eingerichtet ist"},
         "loadpoint": {"name": "Ladepunkt ID", "description": "Eine Zahl beginnend mit 1...n (wobei 1 Dein erster konfigurierter Ladepunkt ist)"}
       }
+    },
+    "set_optimizer_risk_profile": {
+      "name": "Risikoprofil (Unsicherheit) für den Optimizer setzen",
+      "description": "Fügt ein Risikoprofil hinzu, das den Optimierer dazu veranlasst, sich unter Nutzung des Unsicherheitsbudgets gegen Prognosefehler abzusichern. Siehe evcc-io/optimizer#323",
+      "fields": {
+        "config_entry_id": {"name": "evcc Instanz", "description": "Nur nötig, wenn mehr als eine evcc Instanz eingerichtet ist"},
+        "solar": {"name": "Solar Minderung ", "description": "Wie viel weniger Sonne im Vergleich zur Vorhersage zu erwarten ist. Z. B. 30 % weniger (wird intern in „0,3“ umgewandelt)."},
+        "demand": {"name": "Verbrauch Steigerung", "description": "Wie viel höher der Verbrauch im Vergleich zur Prognose ausfallen dürfte. Z. B. 20 % mehr (wird intern in „0,2“ umgewandelt)."},
+        "budget": {"name": "Budget Dauer", "description": "Wie viele 15-Minuten-Zeitfenster pro Tag weichen möglicherweise so stark ab? Der Optimierer deckt die problematischsten Fälle ab. Eine Abweichung bei 8 Zeitfenstern ist gering, während 96 bedeuten, dass die Prognose für den gesamten Tag fehlerhaft ist."}
+      }
+    },
+    "del_optimizer_risk_profile": {
+      "name": "Risikoprofil für den Optimizer löschen",
+      "description": "Löscht ein zuvor gesetztes Risikoprofil",
+      "fields": {
+        "config_entry_id": {"name": "evcc Instanz", "description": "Nur nötig, wenn mehr als eine evcc Instanz eingerichtet ist"}
+      }
     }
   },
   "entity": {
@@ -139,16 +156,17 @@
       "enabledelay": {"name": "Verzögerung Aktivierung"},
       "disabledelay": {"name": "Verzögerung Deaktivierung"},
       "priority": {"name": "Priorität"},
-      "solarshare": {"name": "Sonnenanteil (Solarüberschuss)"}
+      "solarshare": {"name": "Sonnenanteil (Solarüberschuss)"},
+      "profilepercentile": {"name": "Optimizer Profil-Perzentil"}
     },
     "select": {
       "batterymode": {
         "name": "Batterie Modus (Auto-reset nach 60 sek)",
         "state": {
           "null": "löschen",
-          "unknown": "unbekannt",
+          "evccunknown": "nicht-bekannt",
           "normal": "normal",
-          "hold": "entladen sperren",
+          "holddischarge": "entladen sperren",
           "charge": "laden",
           "holdcharge": "laden sperren"
         }
@@ -278,6 +296,16 @@
           "minpv": "Min+PV"
         }
       },
+      "mode_alt": {
+        "name": "Modus",
+        "state": {
+          "off": "Aus",
+          "smart": "Smart",
+          "now": "Ein",
+          "pv": "PV",
+          "minpv": "Min+PV"
+        }
+      },
       "alwayscharge":{
         "name": "Mit min. laden \u267e\ufe0f",
         "state": {
@@ -313,6 +341,14 @@
           "7200": "2 Stunden",
           "604800": "Alles"
         }
+      },
+      "optimizerautomatic": {
+        "name": "Optimizer Automatische Steuerung",
+        "state": {
+          "off": "AUS",
+          "battery": "Hausbatterie",
+          "full": "Hausbatterie & Ladepunkte"
+        }
       }
     },
     "sensor": {
@@ -334,6 +370,10 @@
 
       "effectivelimitsoc": {"name": "Effektives Ladelimit (SOC)"},
       "vehiclelimitsoc": {"name": "Fahrzeug Ladelimit"},
+
+      "limitsoc": {"name": "Fahrzeug Ladelimit"},
+      "minsoc": {"name": "Fahrzeug min. Ladestand"},
+      "vehiclecapacity": {"name": "Fahrzeug Kapazität"},
 
       "phaseaction": {"name": "Phasen Aktivität [CODE]"},
       "phaseaction_value": {"name": "Phasen Aktivität"},
@@ -497,7 +537,8 @@
       "repeating_plan_7": {"name": "Ladeplan 7 (wiederholend)"},
       "repeating_plan_8": {"name": "Ladeplan 8 (wiederholend)"},
       "repeating_plan_9": {"name": "Ladeplan 9 (wiederholend)"},
-      "repeating_plan_10": {"name": "Ladeplan 10 (wiederholend)"}
+      "repeating_plan_10": {"name": "Ladeplan 10 (wiederholend)"},
+      "optimizer": {"name": "Optimizer (Experimentell)"}
     }
   }
 }

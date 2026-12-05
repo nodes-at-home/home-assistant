@@ -4,6 +4,7 @@ import logging
 
 from homeassistant.core import ServiceCall
 
+from . import Tag
 from .const import DOMAIN
 
 _LOGGER: logging.Logger = logging.getLogger(__package__)
@@ -43,13 +44,13 @@ class EvccService:
         return None
 
     async def set_loadpoint_plan(self, call: ServiceCall):
-        return await self.set_plan(call)
+        return await self._set_plan(call)
 
     async def set_vehicle_plan(self, call: ServiceCall):
         """Set vehicle plan directly by vehicle name/id."""
-        return await self.set_plan(call)
+        return await self._set_plan(call)
 
-    async def set_plan(self, call: ServiceCall):
+    async def _set_plan(self, call: ServiceCall):
         coordinator = self._coordinator(call)
         if coordinator is None:
             return self._no_instance(call)
@@ -76,15 +77,24 @@ class EvccService:
         # Validate input
         if input_date_str is not None:
             try:
-                # date is YYYY-MM-DD HH:MM.SSS -> need to convert it to a UTC based RFC3339
+                # date is YYYY-MM-DD HH:MM.SSS
                 # 1. Parse naive string
                 start = datetime.datetime.strptime(input_date_str, "%Y-%m-%d %H:%M:%S")
                 start = start.replace(second=0)
 
                 # 2. Get HA's configured local timezone (e.g., "Europe/Paris" or "America/New_York")
-                # 3. Mark as HA local time, then convert to UTC
-                start_local = start.replace(tzinfo=zoneinfo.ZoneInfo(self._hass.config.time_zone))
-                start_utc = start_local.astimezone(datetime.timezone.utc)
+                # 3. Mark as HA local time...
+                hass_tz = await self._hass.async_add_executor_job(zoneinfo.ZoneInfo, self._hass.config.time_zone)
+                start_local = start.replace(tzinfo=hass_tz)
+
+                # if coordinator.evcc_tz is not None:
+                #     #4 a ...then convert to evcc backend timezone...
+                #     start_evcc_tz = start_local.astimezone(coordinator.evcc_tz)
+                #     rfc_date = start_evcc_tz.strftime("%Y-%m-%dT%H:%M:%S")
+                # else:
+                #4 b ...then convert to UTC [datetime.timezone.utc is zoneinfo.ZoneInfo("UTC")
+                utc_tz = await self._hass.async_add_executor_job(zoneinfo.ZoneInfo, "UTC")
+                start_utc = start_local.astimezone(utc_tz)
                 rfc_date = start_utc.isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
                 # Vehicle plan
@@ -126,12 +136,12 @@ class EvccService:
 
 
     async def del_loadpoint_plan(self, call: ServiceCall):
-        return await self.del_plan(call)
+        return await self._del_plan(call)
 
     async def del_vehicle_plan(self, call: ServiceCall):
-        return await self.del_plan(call)
+        return await self._del_plan(call)
 
-    async def del_plan(self, call: ServiceCall):
+    async def _del_plan(self, call: ServiceCall):
         coordinator = self._coordinator(call)
         if coordinator is None:
             return self._no_instance(call)
@@ -164,10 +174,19 @@ class EvccService:
                 else:
                     resp = None
 
-                if resp is not None and len(resp) > 0:
+                op_success = True
+                # we must check, if the backend contain any errors
+                if resp is not None:
+                    if isinstance(resp, dict):
+                        if "err" in resp:
+                            op_success = False
+                else:
+                    op_success = False
+
+                if op_success:
                     if call.return_response:
                         return {
-                            "success": "true",
+                            "success": op_success,
                             "date": str(datetime.datetime.now().time()),
                             "response": resp
                         }
@@ -175,7 +194,8 @@ class EvccService:
                     if call.return_response:
                         return {
                             "error": "NO or EMPTY response",
-                            "date": str(datetime.datetime.now().time())
+                            "date": str(datetime.datetime.now().time()),
+                            "response": resp
                         }
             except ValueError as exc:
                 if call.return_response:
@@ -192,12 +212,12 @@ class EvccService:
 
 
     async def activate_loadpoint(self, call: ServiceCall):
-        return await self.deactivate_loadpoint_internal(False, call)
+        return await self._deactivate_loadpoint_internal(False, call)
 
     async def deactivate_loadpoint(self, call: ServiceCall):
-        return await self.deactivate_loadpoint_internal(True, call)
+        return await self._deactivate_loadpoint_internal(True, call)
 
-    async def deactivate_loadpoint_internal(self, new_state: bool, call: ServiceCall):
+    async def _deactivate_loadpoint_internal(self, new_state: bool, call: ServiceCall):
         coordinator = self._coordinator(call)
         if coordinator is None:
             return self._no_instance(call)
@@ -208,7 +228,7 @@ class EvccService:
         # Validate input
         if loadpoint is not None:
             try:
-                # Loadpoint plan
+                # Loadpoint
                 if loadpoint is not None and isinstance(loadpoint, int):
                     resp = await coordinator.async_deactivate_loadpoint(new_state, int(loadpoint) -1 )
                 else:
@@ -257,3 +277,61 @@ class EvccService:
                     "error": "No date or false data provided",
                     "date": str(datetime.datetime.now().time())
                 }
+
+
+    async def set_optimizer_risk_profile(self, call: ServiceCall):
+        coordinator = self._coordinator(call)
+        if coordinator is None:
+            return self._no_instance(call)
+
+        post_data = {}
+        sol_val_raw = call.data.get("solar", None)
+        dem_val_raw = call.data.get("demand", None)
+        bud_val_raw = call.data.get("budget", None)
+
+        try:
+            if sol_val_raw:
+                sol_val_int = int(sol_val_raw)
+                if sol_val_int > 0:
+                    post_data["solar"] = int(sol_val_int)/100
+            if dem_val_raw:
+                dem_val_int = int(dem_val_raw)
+                if dem_val_int > 0:
+                    post_data["demand"] = int(dem_val_int)/100
+            if bud_val_raw:
+                post_data["budget"] = int(bud_val_raw)
+        except ValueError as exc:
+            _LOGGER.debug(f"set_optimizer_risk_profile(): {call.data} - {str(exc)}")
+            pass
+        except BaseException as exc:
+            _LOGGER.debug(f"set_optimizer_risk_profile(): {type(exc).__name__} - {str(exc)}")
+            pass
+
+        if len(post_data) == 3:
+            #data = {"solar": 0.3, "demand": 0.2, "budget": 8}
+            resp, details = await coordinator.bridge.write_tag(Tag.OPTIMIZERRISKPROFILE, value=post_data)
+            if call.return_response:
+                return {
+                    "success": resp,
+                    "date": str(datetime.datetime.now().time()),
+                    "response": details
+                }
+
+        if call.return_response:
+            return {
+                "error": "Something went wrong",
+                "date": str(datetime.datetime.now().time())
+            }
+
+    async def del_optimizer_risk_profile(self, call: ServiceCall):
+        coordinator = self._coordinator(call)
+        if coordinator is None:
+            return self._no_instance(call)
+
+        resp, details = await coordinator.bridge.write_tag(Tag.OPTIMIZERRISKPROFILE, value = None)
+        if call.return_response:
+            return {
+                "success": resp,
+                "date": str(datetime.datetime.now().time()),
+                "response": details
+            }
