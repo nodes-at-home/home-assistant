@@ -8,7 +8,6 @@
     name: automatic_indoor_lights_immediatly_switched_off_extra
     unique_id: automatic_indoor_lights_immediatly_switched_off_extra
     entities:
-      - light.shelly_lounge_whiteball
       - light.shelly_bedroom_closet
       - light.shelly_esszimmer1
       - light.shelly_esszimmer2_switch_0

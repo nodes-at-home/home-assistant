@@ -15,4 +15,4 @@
       - light.led_kitchen_led
       - light.shelly_corridor_studypillar
       - light.shelly_dining_xmastree
-
+      - light.shelly_office_lamp

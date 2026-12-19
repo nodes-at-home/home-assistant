@@ -429,7 +429,7 @@ views:
             cards:
               - type: entity-button
                 entity: light.automatic_indoor_lights
-                name: Außenlichter
+                name: Innenlichter
                 tap_action:
                     action: toggle
                 hold_action:

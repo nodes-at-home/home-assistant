@@ -10,6 +10,7 @@
       - light.shelly_esszimmerschrank2
       - light.led_kitchen_led
       - light.shelly_office_lamp
+      - light.shelly_lounge_whiteball
       - light.shelly_gallery_ledchain
       - light.shelly_treppe
       - light.shelly_flur
