@@ -102,6 +102,20 @@ views:
           - condition: state
             entity: sensor.vllm_thor_tps_generation_qwen38_flash_next
             state_not: unknown
+      - type: custom:mushroom-template-badge
+        entity: sensor.vllm_thor_tps_generation_qwen25_coder_max24h
+        content: "{{ states ( 'sensor.vllm_thor_tps_generation_qwen25_coder_max24h', with_unit = true ) }}"
+        icon: mdi:memory
+        color: "{{ iif ( states ( entity ) | float > 20, 'limegreen', 'yellow') }}"
+        tap_action:
+            action: more-info
+        visibility:
+          - condition: state
+            entity: sensor.vllm_thor_tps_generation_qwen25_coder
+            state_not: unavailable
+          - condition: state
+            entity: sensor.vllm_thor_tps_generation_qwen25_coder
+            state_not: unknown
     cards:
       - type: entities
         title: Stage
@@ -142,6 +156,11 @@ views:
             conditions:
               - condition: state
                 entity: sensor.vllm_thor_tokens_generation_total_qwen38_flash_next
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.vllm_thor_tokens_generation_total_qwen25_coder
                 state_not:
                   - unavailable
                   - unknown
@@ -226,6 +245,20 @@ views:
           - condition: state
             entity: sensor.vllm_thor_tps_generation_qwen38_flash_next
             state_not: unknown
+      - type: custom:mushroom-template-badge
+        entity: sensor.vllm_thor_tps_generation_qwen25_coder_max24h
+        content: "{{ states ( 'sensor.vllm_thor_tps_generation_qwen25_coder_max24h', with_unit = true ) }}"
+        icon: mdi:memory
+        color: "{{ iif ( states ( entity ) | float > 20, 'limegreen', 'yellow') }}"
+        tap_action:
+            action: more-info
+        visibility:
+          - condition: state
+            entity: sensor.vllm_thor_tps_generation_qwen25_coder
+            state_not: unavailable
+          - condition: state
+            entity: sensor.vllm_thor_tps_generation_qwen25_coder
+            state_not: unknown
     cards:
       - type: entities
         title: Summen
@@ -253,14 +286,45 @@ views:
             entity: sensor.vllm_thor_tokens_generation_total_qwen38_flash_next
             state_not: unknown
         entities:
-            - sensor.vllm_thor_tokens_prompt_total_qwen38_flash_next
-            - sensor.vllm_thor_tokens_generation_total_qwen38_flash_next
+            - entity: sensor.vllm_thor_tokens_prompt_total_qwen38_flash_next
+              name: Prompt Tokens (qwen3.8-flash-next)
+            - entity: sensor.vllm_thor_tokens_generation_total_qwen38_flash_next
+              name: Generation Tokens (qwen3.8-flash-next)
             - type: divider
-            - sensor.vllm_thor_tps_prompt_qwen38_flash_next
-            - sensor.vllm_thor_tps_generation_qwen38_flash_next
+            - entity: sensor.vllm_thor_tps_prompt_qwen38_flash_next
+              name: Prompt TPS
+            - entity: sensor.vllm_thor_tps_generation_qwen38_flash_next
+              name: Generation TPS
             - type: divider
-            - sensor.vllm_thor_tps_prompt_qwen38_flash_next_max24h
-            - sensor.vllm_thor_tps_generation_qwen38_flash_next_max24h
+            - entity: sensor.vllm_thor_tps_prompt_qwen38_flash_next_max24h
+              name: Prompt TPS max 24 h
+            - entity: sensor.vllm_thor_tps_generation_qwen38_flash_next_max24h
+              name: Generation TPS max 24 h
+      - type: entities
+        title: edit-pred · qwen2.5-coder:3b-base
+        show_header_toggle: false
+        visibility:
+          - condition: state
+            entity: sensor.vllm_thor_tokens_generation_total_qwen25_coder
+            state_not: unavailable
+          - condition: state
+            entity: sensor.vllm_thor_tokens_generation_total_qwen25_coder
+            state_not: unknown
+        entities:
+            - entity: sensor.vllm_thor_tokens_prompt_total_qwen25_coder
+              name: Prompt Tokens (qwen2.5-coder:3b-base)
+            - entity: sensor.vllm_thor_tokens_generation_total_qwen25_coder
+              name: Generation Tokens (qwen2.5-coder:3b-base)
+            - type: divider
+            - entity: sensor.vllm_thor_tps_prompt_qwen25_coder
+              name: Prompt TPS
+            - entity: sensor.vllm_thor_tps_generation_qwen25_coder
+              name: Generation TPS
+            - type: divider
+            - entity: sensor.vllm_thor_tps_prompt_qwen25_coder_max24h
+              name: Prompt TPS max 24 h
+            - entity: sensor.vllm_thor_tps_generation_qwen25_coder_max24h
+              name: Generation TPS max 24 h
 
   - title: Geräte
     path: nodes
