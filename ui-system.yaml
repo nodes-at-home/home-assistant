@@ -116,6 +116,20 @@ views:
           - condition: state
             entity: sensor.vllm_thor_tps_generation_qwen25_coder
             state_not: unknown
+      - type: custom:mushroom-template-badge
+        entity: sensor.thor_amortization
+        content: "{{ states ( 'sensor.thor_amortization', with_unit = true ) }}"
+        icon: mdi:brain
+        color: "{{ iif ( states ( entity ) | float >= 50, 'limegreen', iif ( states ( entity ) | float >= 10, 'yellow', 'grey' ) ) }}"
+        tap_action:
+            action: more-info
+        visibility:
+          - condition: state
+            entity: sensor.thor_amortization
+            state_not: unavailable
+          - condition: state
+            entity: sensor.thor_amortization
+            state_not: unknown
     cards:
       - type: entities
         title: Stage

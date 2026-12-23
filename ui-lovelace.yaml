@@ -171,6 +171,20 @@ views:
         color: "{{ 'limegreen' if is_state ( entity, 'home' ) else 'red' }}"
         tap_action:
             action: more-info
+      - type: custom:mushroom-template-badge
+        entity: sensor.thor_amortization
+        content: "{{ states ( 'sensor.thor_amortization', with_unit = true ) }}"
+        icon: mdi:brain
+        color: "{{ iif ( states ( entity ) | float >= 50, 'limegreen', iif ( states ( entity ) | float >= 10, 'yellow', 'grey' ) ) }}"
+        tap_action:
+            action: more-info
+        visibility:
+          - condition: state
+            entity: sensor.thor_amortization
+            state_not: unavailable
+          - condition: state
+            entity: sensor.thor_amortization
+            state_not: unknown
 
     cards:
       - type: vertical-stack
