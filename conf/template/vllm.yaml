@@ -29,11 +29,6 @@
   - trigger:
       - platform: state
         entity_id:
-          - sensor.vllm_thor_tokens_prompt_total_qwen36
-          - sensor.vllm_thor_tokens_prompt_total_qwen38
-          - sensor.vllm_thor_tokens_prompt_total_qwen25_coder
-          - sensor.vllm_thor_tokens_prompt_total_qwen3_routing_classifier
-          - sensor.vllm_thor_tokens_prompt_total_nemotron35
           - sensor.vllm_thor_tokens_prompt_total_qwen38_flash_next
     sensor:
       - name: vllm@thor_tokens_prompt_total
@@ -41,21 +36,13 @@
         unit_of_measurement: tokens
         state_class: total_increasing
         state: >-
-          {{ states('sensor.vllm_thor_tokens_prompt_total_qwen36') | float(0)
-             + states('sensor.vllm_thor_tokens_prompt_total_qwen38') | float(0)
-             + states('sensor.vllm_thor_tokens_prompt_total_qwen25_coder') | float(0)
-             + states('sensor.vllm_thor_tokens_prompt_total_qwen3_routing_classifier') | float(0)
-             + states('sensor.vllm_thor_tokens_prompt_total_nemotron35') | float(0)
-             + states('sensor.vllm_thor_tokens_prompt_total_qwen38_flash_next') | float(0) }}
+          {{ 0.0
+             + states('sensor.vllm_thor_tokens_prompt_total_qwen38_flash_next') | float(0)
+          }}
 
   - trigger:
       - platform: state
         entity_id:
-          - sensor.vllm_thor_tokens_generation_total_qwen36
-          - sensor.vllm_thor_tokens_generation_total_qwen38
-          - sensor.vllm_thor_tokens_generation_total_qwen25_coder
-          - sensor.vllm_thor_tokens_generation_total_qwen3_routing_classifier
-          - sensor.vllm_thor_tokens_generation_total_nemotron35
           - sensor.vllm_thor_tokens_generation_total_qwen38_flash_next
     sensor:
       - name: vllm@thor_tokens_generation_total
@@ -63,12 +50,9 @@
         unit_of_measurement: tokens
         state_class: total_increasing
         state: >-
-          {{ states('sensor.vllm_thor_tokens_generation_total_qwen36') | float(0)
-             + states('sensor.vllm_thor_tokens_generation_total_qwen38') | float(0)
-             + states('sensor.vllm_thor_tokens_generation_total_qwen25_coder') | float(0)
-             + states('sensor.vllm_thor_tokens_generation_total_qwen3_routing_classifier') | float(0)
-             + states('sensor.vllm_thor_tokens_generation_total_nemotron35') | float(0)
-             + states('sensor.vllm_thor_tokens_generation_total_qwen38_flash_next') | float(0) }}
+          {{ 0.0
+             + states('sensor.vllm_thor_tokens_generation_total_qwen38_flash_next') | float(0)
+          }}
 
   - sensor:
       - name: vllm@thor_tokens_prompt_costs
