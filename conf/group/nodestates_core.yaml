@@ -21,7 +21,6 @@ entities:
     - binary_sensor.nodestate_led_corridor
     - binary_sensor.nodestate_rain_garden
     - binary_sensor.nodestate_dht11_utilityroom
-    - binary_sensor.nodestate_ws2812_x1c
     - binary_sensor.nodestate_ws2812_office_corrected
     - binary_sensor.nodestate_lux_dining
     - binary_sensor.nodestate_pitouch_corridor
