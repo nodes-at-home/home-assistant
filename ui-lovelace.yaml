@@ -753,13 +753,14 @@ views:
               - entity: image.erdgeschoss
                 name: Karte
             card_mod:
-              style: |
-                .card-header {
-                    display: flex;
-                    flex-direction: row;
-                    font-size: 18px;
-                    line-height: 18px;
-                }
+              style:
+                ha-card$: |
+                  .card-header {
+                      display: flex;
+                      flex-direction: row;
+                      font-size: 18px !important;
+                      line-height: 18px !important;
+                  }
           - type: glance
             title: Küche
             columns: 3
@@ -807,13 +808,13 @@ views:
               - entity: climate.room_climate_kuche
                 name: Thermostat
             card_mod:
-              style: |
-                $: |
+              style:
+                ha-card$: |
                   .card-header {
-                      display: flex;
+                      display: flex !important;
                       flex-direction: row;
-                      font-size: 18px;
-                      line-height: 18px;
+                      font-size: 18px !important;
+                      line-height: 18px !important;
                   }
                   .card-header::after {
                       flex: 1 1 50%;
@@ -850,20 +851,21 @@ views:
               - entity: binary_sensor.rauchmelder_esszimmer
                 name: Rauchmelder
             card_mod:
-              style: |
-                .card-header {
-                    display: flex;
-                    flex-direction: row;
-                    font-size: 18px;
-                    line-height: 18px;
-                }
-                .card-header::after {
-                    flex: 1 1 50%;
-                    color: var(--secondary-text-color);
-                    font-size: 1rem;
-                    text-align: right;
-                    content: "{{ states ( 'sensor.thermostat_esszimmer_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.thermostat_esszimmer_humidity' ) | round ( 1 ) | string + '%' }}";
-                }
+              style:
+                ha-card$: |
+                  .card-header {
+                      display: flex !important;
+                      flex-direction: row;
+                      font-size: 18px !important;
+                      line-height: 18px !important;
+                  }
+                  .card-header::after {
+                      flex: 1 1 50%;
+                      color: var(--secondary-text-color);
+                      font-size: 1rem;
+                      text-align: right;
+                      content: "{{ states ( 'sensor.thermostat_esszimmer_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.thermostat_esszimmer_humidity' ) | round ( 1 ) | string + '%' }}";
+                  }
           - type: glance
             title: Wohnzimmer
             columns: 3
@@ -907,20 +909,21 @@ views:
               - entity: binary_sensor.rauchmelder_wohnzimmer
                 name: Rauchmelder
             card_mod:
-              style: |
-                .card-header {
-                    display: flex;
-                    flex-direction: row;
-                    font-size: 18px;
-                    line-height: 18px;
-                }
-                .card-header::after {
-                    flex: 1 1 50%;
-                    color: var(--secondary-text-color);
-                    font-size: 1rem;
-                    text-align: right;
-                    content: "{{ states ( 'sensor.thermostat_wohnzimmer_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.thermostat_wohnzimmer_humidity' ) | round ( 1 ) | string + '%' }}";
-                }
+              style:
+                ha-card$: |
+                  .card-header {
+                      display: flex !important;
+                      flex-direction: row;
+                      font-size: 18px !important;
+                      line-height: 18px !important;
+                  }
+                  .card-header::after {
+                      flex: 1 1 50%;
+                      color: var(--secondary-text-color);
+                      font-size: 1rem;
+                      text-align: right;
+                      content: "{{ states ( 'sensor.thermostat_wohnzimmer_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.thermostat_wohnzimmer_humidity' ) | round ( 1 ) | string + '%' }}";
+                  }
           - type: glance
             title: Flur
             columns: 3
@@ -936,20 +939,21 @@ views:
               - entity: binary_sensor.rauchmelder_flur
                 name: Rauchmelder
             card_mod:
-              style: |
-                .card-header {
-                    display: flex;
-                    flex-direction: row;
-                    font-size: 18px;
-                    line-height: 18px;
-                }
-                .card-header::after {
-                    flex: 1 1 50%;
-                    color: var(--secondary-text-color);
-                    font-size: 1rem;
-                    text-align: right;
-                    content: "{{ states ( 'sensor.thermostat_flur_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.thermostat_flur_humidity' ) | round ( 1 ) | string + '%' }}";
-                }
+              style:
+                ha-card$: |
+                  .card-header {
+                      display: flex !important;
+                      flex-direction: row;
+                      font-size: 18px !important;
+                      line-height: 18px !important;
+                  }
+                  .card-header::after {
+                      flex: 1 1 50%;
+                      color: var(--secondary-text-color);
+                      font-size: 1rem;
+                      text-align: right;
+                      content: "{{ states ( 'sensor.thermostat_flur_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.thermostat_flur_humidity' ) | round ( 1 ) | string + '%' }}";
+                  }
           - type: glance
             title: Korridor
             columns: 3
@@ -967,13 +971,14 @@ views:
                 name: Bildschirm
                 icon: mdi:monitor
             card_mod:
-              style: |
-                .card-header {
-                    display: flex;
-                    flex-direction: row;
-                    font-size: 18px;
-                    line-height: 18px;
-                }
+              style:
+                ha-card$: |
+                  .card-header {
+                      display: flex;
+                      flex-direction: row;
+                      font-size: 18px !important;
+                      line-height: 18px !important;
+                  }
           - type: glance
             title: Dusche
             columns: 3
@@ -986,20 +991,21 @@ views:
               - entity: climate.room_climate_dusche
                 name: Thermostat
             card_mod:
-              style: |
-                .card-header {
-                    display: flex;
-                    flex-direction: row;
-                    font-size: 18px;
-                    line-height: 18px;
-                }
-                .card-header::after {
-                    flex: 1 1 50%;
-                    color: var(--secondary-text-color);
-                    font-size: 1rem;
-                    text-align: right;
-                    content: "{{ states ( 'sensor.thermostat_dusche_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.thermostat_dusche_humidity' ) | round ( 1 ) | string + '%' }}";
-                }
+              style:
+                ha-card$: |
+                  .card-header {
+                      display: flex !important;
+                      flex-direction: row;
+                      font-size: 18px !important;
+                      line-height: 18px !important;
+                  }
+                  .card-header::after {
+                      flex: 1 1 50%;
+                      color: var(--secondary-text-color);
+                      font-size: 1rem;
+                      text-align: right;
+                      content: "{{ states ( 'sensor.thermostat_dusche_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.thermostat_dusche_humidity' ) | round ( 1 ) | string + '%' }}";
+                  }
           - type: glance
             title: Hauswirtschaftsraum
             columns: 3
@@ -1041,20 +1047,21 @@ views:
               - entity: binary_sensor.rauchmelder_hauswirtsch
                 name: Rauchmelder
             card_mod:
-              style: |
-                .card-header {
-                    display: flex;
-                    flex-direction: row;
-                    font-size: 18px;
-                    line-height: 18px;
-                }
-                .card-header::after {
-                    flex: 1 1 50%;
-                    color: var(--secondary-text-color);
-                    font-size: 1rem;
-                    text-align: right;
-                    content: "{{ states ( 'sensor.thermostat_hauswirtschaft_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.thermostat_hauswirtschaft_humidity' ) | round ( 1 ) | string + '%' }}";
-                }
+              style:
+                ha-card$: |
+                  .card-header {
+                      display: flex !important;
+                      flex-direction: row;
+                      font-size: 18px !important;
+                      line-height: 18px !important;
+                  }
+                  .card-header::after {
+                      flex: 1 1 50%;
+                      color: var(--secondary-text-color);
+                      font-size: 1rem;
+                      text-align: right;
+                      content: "{{ states ( 'sensor.thermostat_hauswirtschaft_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.thermostat_hauswirtschaft_humidity' ) | round ( 1 ) | string + '%' }}";
+                  }
 
       - type: vertical-stack
         title: Obergeschoss
@@ -1066,13 +1073,14 @@ views:
               - entity: image.obergeschoss
                 name: Karte
             card_mod:
-              style: |
-                .card-header {
-                    display: flex;
-                    flex-direction: row;
-                    font-size: 18px;
-                    line-height: 18px;
-                }
+              style:
+                ha-card$: |
+                  .card-header {
+                      display: flex;
+                      flex-direction: row;
+                      font-size: 18px !important;
+                      line-height: 18px !important;
+                  }
           - type: glance
             title: Galerie
             columns: 3
@@ -1092,20 +1100,21 @@ views:
               - entity: binary_sensor.rauchmelder_galerie
                 name:  Rauchmelder
             card_mod:
-              style: |
-                .card-header {
-                    display: flex;
-                    flex-direction: row;
-                    font-size: 18px;
-                    line-height: 18px;
-                }
-                .card-header::after {
-                    flex: 1 1 50%;
-                    color: var(--secondary-text-color);
-                    font-size: 1rem;
-                    text-align: right;
-                    content: "{{ states ( 'sensor.thermostat_galerie_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.thermostat_galerie_humidity' ) | round ( 1 ) | string + '%' }}";
-                }
+              style:
+                ha-card$: |
+                  .card-header {
+                      display: flex !important;
+                      flex-direction: row;
+                      font-size: 18px !important;
+                      line-height: 18px !important;
+                  }
+                  .card-header::after {
+                      flex: 1 1 50%;
+                      color: var(--secondary-text-color);
+                      font-size: 1rem;
+                      text-align: right;
+                      content: "{{ states ( 'sensor.thermostat_galerie_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.thermostat_galerie_humidity' ) | round ( 1 ) | string + '%' }}";
+                  }
           - type: glance
             title: Schlafzimmer
             columns: 3
@@ -1133,20 +1142,21 @@ views:
                 name:  Rauchmelder
               # - switch.fenster_schlafzimmer
             card_mod:
-              style: |
-                .card-header {
-                    display: flex;
-                    flex-direction: row;
-                    font-size: 18px;
-                    line-height: 18px;
-                }
-                .card-header::after {
-                    flex: 1 1 50%;
-                    color: var(--secondary-text-color);
-                    font-size: 1rem;
-                    text-align: right;
-                    content: "{{ states ( 'sensor.thermostat_schlafzimmer_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.thermostat_schlafzimmer_humidity' ) | round ( 1 ) | string + '%' }}";
-                }
+              style:
+                ha-card$: |
+                  .card-header {
+                      display: flex !important;
+                      flex-direction: row;
+                      font-size: 18px !important;
+                      line-height: 18px !important;
+                  }
+                  .card-header::after {
+                      flex: 1 1 50%;
+                      color: var(--secondary-text-color);
+                      font-size: 1rem;
+                      text-align: right;
+                      content: "{{ states ( 'sensor.thermostat_schlafzimmer_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.thermostat_schlafzimmer_humidity' ) | round ( 1 ) | string + '%' }}";
+                  }
           - type: glance
             title: Kinderzimmer
             columns: 3
@@ -1171,20 +1181,21 @@ views:
                 name:  Rauchmelder
               # - switch.fenster_kinderzimmer
             card_mod:
-              style: |
-                .card-header {
-                    display: flex;
-                    flex-direction: row;
-                    font-size: 18px;
-                    line-height: 18px;
-                }
-                .card-header::after {
-                    flex: 1 1 50%;
-                    color: var(--secondary-text-color);
-                    font-size: 1rem;
-                    text-align: right;
-                    content: "{{ states ( 'sensor.thermostat_kinderzimmer_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.thermostat_kinderzimmer_humidity' ) | round ( 1 ) | string + '%' }}";
-                }
+              style:
+                ha-card$: |
+                  .card-header {
+                      display: flex !important;
+                      flex-direction: row;
+                      font-size: 18px !important;
+                      line-height: 18px !important;
+                  }
+                  .card-header::after {
+                      flex: 1 1 50%;
+                      color: var(--secondary-text-color);
+                      font-size: 1rem;
+                      text-align: right;
+                      content: "{{ states ( 'sensor.thermostat_kinderzimmer_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.thermostat_kinderzimmer_humidity' ) | round ( 1 ) | string + '%' }}";
+                  }
           - type: glance
             title: Arbeitszimmer
             columns: 3
@@ -1227,20 +1238,21 @@ views:
                 name:  Rauchmelder
               # - switch.fenster_arbeitszimmer
             card_mod:
-              style: |
-                .card-header {
-                    display: flex;
-                    flex-direction: row;
-                    font-size: 18px;
-                    line-height: 18px;
-                }
-                .card-header::after {
-                    flex: 1 1 50%;
-                    color: var(--secondary-text-color);
-                    font-size: 1rem;
-                    text-align: right;
-                    content: "{{ states ( 'sensor.thermostat_arbeitszimmer_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.thermostat_arbeitszimmer_humidity' ) | round ( 1 ) | string + '%' }}";
-                }
+              style:
+                ha-card$: |
+                  .card-header {
+                      display: flex !important;
+                      flex-direction: row;
+                      font-size: 18px !important;
+                      line-height: 18px !important;
+                  }
+                  .card-header::after {
+                      flex: 1 1 50%;
+                      color: var(--secondary-text-color);
+                      font-size: 1rem;
+                      text-align: right;
+                      content: "{{ states ( 'sensor.thermostat_arbeitszimmer_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.thermostat_arbeitszimmer_humidity' ) | round ( 1 ) | string + '%' }}";
+                  }
           - type: glance
             title: Bad
             columns: 3
@@ -1257,20 +1269,21 @@ views:
               - entity: climate.room_climate_bad
                 name: Thermostat
             card_mod:
-              style: |
-                .card-header {
-                    display: flex;
-                    flex-direction: row;
-                    font-size: 18px;
-                    line-height: 18px;
-                }
-                .card-header::after {
-                    flex: 1 1 50%;
-                    color: var(--secondary-text-color);
-                    font-size: 1rem;
-                    text-align: right;
-                    content: "{{ states ( 'sensor.thermostat_bad_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.thermostat_bad_humidity' ) | round ( 1 ) | string + '%' }}";
-                }
+              style:
+                ha-card$: |
+                  .card-header {
+                      display: flex !important;
+                      flex-direction: row;
+                      font-size: 18px !important;
+                      line-height: 18px !important;
+                  }
+                  .card-header::after {
+                      flex: 1 1 50%;
+                      color: var(--secondary-text-color);
+                      font-size: 1rem;
+                      text-align: right;
+                      content: "{{ states ( 'sensor.thermostat_bad_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.thermostat_bad_humidity' ) | round ( 1 ) | string + '%' }}";
+                  }
 
       - type: vertical-stack
         title: Dachgeschoss
@@ -1288,20 +1301,21 @@ views:
               - entity: binary_sensor.rauchmelder_dachboden
                 name: Rauchmelder
             card_mod:
-              style: |
-                .card-header {
-                    display: flex;
-                    flex-direction: row;
-                    font-size: 18px;
-                    line-height: 18px;
-                }
-                .card-header::after {
-                    flex: 1 1 50%;
-                    color: var(--secondary-text-color);
-                    font-size: 1rem;
-                    text-align: right;
-                    content: "{{ states ( 'sensor.dht22_roof_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.dht22_roof_humidity' ) | round ( 1 ) | string + '%' }}";
-                }
+              style:
+                ha-card$: |
+                  .card-header {
+                      display: flex !important;
+                      flex-direction: row;
+                      font-size: 18px !important;
+                      line-height: 18px !important;
+                  }
+                  .card-header::after {
+                      flex: 1 1 50%;
+                      color: var(--secondary-text-color);
+                      font-size: 1rem;
+                      text-align: right;
+                      content: "{{ states ( 'sensor.dht22_roof_temperature' ) | round ( 1 ) | string + '°C / ' + states ( 'sensor.dht22_roof_humidity' ) | round ( 1 ) | string + '%' }}";
+                  }
 
   - title: Außenbereich
     path: outdoor
@@ -1420,7 +1434,9 @@ views:
               - type: glance
                 title: Bewässerung
                 card_mod:
-                    style: "ha-card .card-header { font-size: 18px; line-height: 18px; }"
+                    style:
+                      ha-card$: |
+                        .card-header { font-size: 18px !important; line-height: 18px !important; }
                 columns: 3
                 entities:
                   - entity: switch.relay_garden_valve1
@@ -1454,7 +1470,9 @@ views:
                     type: glance
                     title: Hydrotower
                     card_mod:
-                        style: "ha-card .card-header { font-size: 18px; line-height: 18px; }"
+                        style:
+                          ha-card$: |
+                            .card-header { font-size: 18px !important; line-height: 18px !important; }
                     columns: 3
                     entities:
                         - entity: sensor.relay_hydrotower_temperature
@@ -1474,7 +1492,9 @@ views:
                     type: glance
                     title: Beete
                     card_mod:
-                        style: "ha-card .card-header { font-size: 18px; line-height: 18px; }"
+                        style:
+                          ha-card$: |
+                            .card-header { font-size: 18px !important; line-height: 18px !important; }
                     columns: 3
                     entities:
                       - sensor.gemusebeet_vorne_soil_humidity
@@ -1497,7 +1517,9 @@ views:
                       - type: picture-elements
                         title: Rasenmäher
                         card_mod:
-                            style: "ha-card .card-header { font-size: 18px; line-height: 18px; }"
+                            style:
+                              ha-card$: |
+                                .card-header { font-size: 18px !important; line-height: 18px !important; }
                         image: '/local/images/mower.jpg'
                         elements:
                           # central
