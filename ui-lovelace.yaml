@@ -486,6 +486,8 @@ views:
                   "visible":
                       type: light
                       entity: light.ws2812_xmasstar
+                      name: Stern
+                      icon: mdi:star
                   "unvisible":
                       type: markdown
                       content: " "
