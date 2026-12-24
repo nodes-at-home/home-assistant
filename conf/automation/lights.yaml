@@ -230,6 +230,9 @@
     triggers:
       - trigger: state
         entity_id: binary_sensor.dachboden
+        to:
+          - "on"
+          - "off"
     conditions:
       - condition: state
         alias: process only on production server
@@ -270,9 +273,12 @@
     id: lights_indoor_ikea_jetstrom
     triggers:
       - platform: state
-        entity_id: 
+        entity_id:
           - binary_sensor.shelly_bad_input_0
           - binary_sensor.shelly_dusche_input_0
+        to:
+          - "on"
+          - "off"
     variables:
         room: "{{ trigger.entity_id.split ( '_' ) [2] }}"
     conditions:
@@ -503,7 +509,7 @@
     id: lights_outdoor_switched_by_motion
     triggers:
       - trigger: state
-        entity_id: binary_sensor.sensor_1
+        entity_id: binary_sensor.ikea_bewegungssensor1
     conditions:
       - condition: state
         alias: process only on production server
