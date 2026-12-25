@@ -166,21 +166,75 @@
     actions:
       - delay:
             minutes: "{{ states ( 'input_number.tvoff_lightsoff_delay1' ) | int - 1 }}"
-      - action: scene.turn_on
+      - alias: kitchen background scene (failure must not block light-off sequence)
+        action: scene.turn_on
         target:
             entity_id: scene.kitchen_background_light
-      - action: homeassistant.turn_off
+        continue_on_error: true
+      - alias: switch off indoor lights immediatly
+        action: homeassistant.turn_off
         target:
             entity_id:
               - light.automatic_indoor_lights_immediatly_switched_off
               - light.automatic_indoor_lights_immediatly_switched_off_extra
+        continue_on_error: true
+      - alias: wait until immediatly groups are off
+        wait_template: "{{ states('light.automatic_indoor_lights_immediatly_switched_off') != 'on' and states('light.automatic_indoor_lights_immediatly_switched_off_extra') != 'on' }}"
+        timeout:
+            seconds: 20
+        continue_on_timeout: true
+      - alias: retry switch off indoor lights immediatly (max 2 more attempts)
+        repeat:
+            count: 2
+            sequence:
+              - if:
+                    - condition: template
+                      value_template: "{{ states('light.automatic_indoor_lights_immediatly_switched_off') == 'on' or states('light.automatic_indoor_lights_immediatly_switched_off_extra') == 'on' }}"
+                then:
+                  - action: homeassistant.turn_off
+                    target:
+                        entity_id:
+                          - light.automatic_indoor_lights_immediatly_switched_off
+                          - light.automatic_indoor_lights_immediatly_switched_off_extra
+                    continue_on_error: true
+                  - alias: wait until immediatly groups are off (retry)
+                    wait_template: "{{ states('light.automatic_indoor_lights_immediatly_switched_off') != 'on' and states('light.automatic_indoor_lights_immediatly_switched_off_extra') != 'on' }}"
+                    timeout:
+                        seconds: 20
+                    continue_on_timeout: true
       - delay:
             minutes: "{{ ( states ( 'input_number.tvoff_lightsoff_delay2' ) | int - states ( 'input_number.tvoff_lightsoff_delay1' ) | int ) }}"
-      - action: homeassistant.turn_off
+      - alias: switch off indoor lights delayed
+        action: homeassistant.turn_off
         target:
             entity_id:
               - light.automatic_indoor_lights_delayed_switched_off
               - light.automatic_indoor_lights_delayed_switched_off_extra
+        continue_on_error: true
+      - alias: wait until delayed groups are off
+        wait_template: "{{ states('light.automatic_indoor_lights_delayed_switched_off') != 'on' and states('light.automatic_indoor_lights_delayed_switched_off_extra') != 'on' }}"
+        timeout:
+            seconds: 20
+        continue_on_timeout: true
+      - alias: retry switch off indoor lights delayed (max 2 more attempts)
+        repeat:
+            count: 2
+            sequence:
+              - if:
+                    - condition: template
+                      value_template: "{{ states('light.automatic_indoor_lights_delayed_switched_off') == 'on' or states('light.automatic_indoor_lights_delayed_switched_off_extra') == 'on' }}"
+                then:
+                  - action: homeassistant.turn_off
+                    target:
+                        entity_id:
+                          - light.automatic_indoor_lights_delayed_switched_off
+                          - light.automatic_indoor_lights_delayed_switched_off_extra
+                    continue_on_error: true
+                  - alias: wait until delayed groups are off (retry)
+                    wait_template: "{{ states('light.automatic_indoor_lights_delayed_switched_off') != 'on' and states('light.automatic_indoor_lights_delayed_switched_off_extra') != 'on' }}"
+                    timeout:
+                        seconds: 20
+                    continue_on_timeout: true
 
   - alias: lights_indoor_off_after_random_delay
     id: lights_indoor_off_after_random_delay
