@@ -876,9 +876,6 @@ views:
               - entity: light.shelly_wohnzimmer_switch_1
                 name: Deckenlampe Tisch
                 icon: mdi:ceiling-light
-              - entity: light.shelly_lounge_whiteball
-                name: Stehlampe
-                icon: mdi:floor-lamp
               - entity: light.shelly_lounge_blackbowl
                 name: Bodenlampe
                 icon: mdi:sphere
@@ -1164,6 +1161,9 @@ views:
               - entity: light.shelly_kinderzimmer
                 name: Deckenlampe
                 icon: mdi:ceiling-light
+              - entity: light.shelly_office_lamp
+                name: Stehlampe
+                icon: mdi:lamp
               - type: thermostat
                 entity: climate.nursery
                 name: Klimaanlage
@@ -1203,9 +1203,9 @@ views:
               - entity: light.shelly_arbeitszimmer
                 name: Deckenlampe
                 icon: mdi:ceiling-light
-              - entity: light.shelly_office_lamp
+              - entity: light.shelly_lounge_whiteball
                 name: Stehlampe
-                icon: mdi:lamp
+                icon: mdi:floor-lamp
               - entity: light.ws2812_office
                 name: Tischlampe
                 icon: mdi:lava-lamp
